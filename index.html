@@ -358,7 +358,7 @@ async function call(input){
 const sample=async(input,o)=>call(input);
 sample.json=async(input)=>{const r=await call(input),t=r.text,a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw new Error("Phản hồi không đúng định dạng, thử lại.");try{return JSON.parse(t.slice(a,b+1));}catch(e){throw new Error("Phản hồi không đúng định dạng, thử lại.");}};
 sample.limits=async()=>({});
-window.STANDALONE=true;window.BUILD="20261222105614";
+window.STANDALONE=true;window.BUILD="20261222225609";
 function checkUpdate(){if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
     if(!j.build||j.build===window.BUILD)return;const u=new URL(location.href);if(u.searchParams.get("v")===j.build)return;
@@ -1230,6 +1230,44 @@ quiz:[{q:"Blood samples ___ from all participants.",o:["took","were taken","were
 const p=DATA.roadmap.find(x=>x.id==="p3")||DATA.roadmap[2];
 let i=p.tasks.findIndex(t=>t[1]==="write");if(i<0)i=p.tasks.length;
 p.tasks.splice(i,0,["Đọc chuỗi Y khoa, bậc 5: Cách đọc phiếu xét nghiệm máu","read","rm5"],["Ngữ pháp: Câu bị động trong báo cáo","grammar","g19"]);
+})();
+
+/* ---------- 23/12 sáng: bài đọc rp5, 5 từ, g20 ---------- */
+(function(){
+DATA.tracks.find(t=>t.id==="ped").ids.push("rp5");
+DATA.reads.push({id:"rp5",track:"ped",step:5,label:"B2+",lvl:"B2",type:"Nhi khoa",title:"Growth charts: following a child's path",
+text:["At almost every check-up, a child is weighed and measured, and the numbers are placed on a growth chart. The chart shows percentile curves: a boy at the 50th percentile for weight, for example, is heavier than half of boys his age and lighter than the other half. Being at the 10th or the 90th percentile is not a disease; it simply describes where the child lies among many healthy children.","What matters most is the trajectory. A baby who has followed the 25th percentile curve since birth is usually growing normally, even though the number looks low. In contrast, a child who falls across two major curves may be deviating from the expected pattern, and the doctor will want to find out why. Possible explanations range from a minor feeding problem to a chronic illness, which is why consistent measurements over time are more informative than a single visit.","In infants, head circumference is measured as well, because an unusually fast or slow increase can be an early sign of a problem with brain development. Parents sometimes worry when a neighbour's baby seems bigger, but comparing children directly is rarely helpful. Had the doctors looked only at one measurement, many healthy children would have been investigated unnecessarily."],
+gloss:[["percentile","n","bách phân vị (phần trăm)"],["growth chart","n","biểu đồ tăng trưởng"],["trajectory","n","quỹ đạo, xu hướng theo thời gian"],["deviating","v","lệch khỏi"],["consistent","adj","nhất quán, đều đặn"],["head circumference","n","vòng đầu"],["informative","adj","cung cấp nhiều thông tin"]],
+gram:[["a boy at the 50th percentile for weight","Cụm danh từ có giới từ","Danh từ + at/for/with ... bổ nghĩa: a boy at the 50th percentile.","g12"],["Being at the 10th or the 90th percentile","V-ing làm chủ ngữ","Dùng Being/V-ing làm chủ ngữ để nói về một trạng thái: Being tall is not a disease.","g13"],["Had the doctors looked only at one measurement","Đảo ngữ thay if","Had + S + V3 = If + S + had + V3: cách viết trang trọng của điều kiện loại 3.","g20"],["which is why","Mệnh đề quan hệ chỉ lý do","..., which is why + mệnh đề: đó là lý do vì sao.","g16"]],
+qs:[{q:"A child at the 50th percentile for weight is...",o:["heavier than half of children of the same age","underweight","ill","heavier than 90% of children"],a:0,e:"50th percentile là mức trung vị."},{q:"What is most important when reading a growth chart?",o:["The trajectory over time","A single number","The neighbour's baby","The parents' height only"],a:0,e:"'What matters most is the trajectory.'"},{q:"Why is head circumference measured in infants?",o:["Abnormal changes may signal a brain development problem","To choose a hat","To measure weight","To predict height"],a:0,e:"'an unusually fast or slow increase can be an early sign'."},{q:"'Had the doctors looked only at one measurement' means...",o:["If the doctors had looked only at one measurement","The doctors have","Because doctors looked","When doctors look"],a:0,e:"Đảo ngữ: Had S V3 = If S had V3."}]});
+DATA.vocab.push(
+["percentile","/pərˈsentaɪl/","n","bách phân vị","Her height is at the 75th percentile for her age.","med","B2","Nhi khoa"],
+["trajectory","/trəˈdʒektəri/","n","quỹ đạo, xu hướng theo thời gian","The child's weight trajectory has been steady since birth.","awl","B2","Theo dõi"],
+["deviate","/ˈdiːvieɪt/","v","lệch khỏi","The results deviate from what we expected.","awl","B2","Nghiên cứu"],
+["consistent","/kənˈsɪstənt/","adj","nhất quán, đều đặn","Consistent handwashing reduces the spread of infection.","awl","B2","Phòng bệnh"],
+["parameter","/pəˈræmɪtər/","n","thông số","Blood pressure is an important clinical parameter.","awl","B2","Theo dõi"]);
+Object.assign(DATA.more,{
+percentile:[["A child below the 3rd percentile for weight needs further assessment.","Nhi khoa"],["He has stayed on the 50th percentile curve since he was born.","Phòng khám"],["Results are reported as percentiles for each age group.","Y văn"]],
+trajectory:[["The patient's recovery trajectory was better than expected.","Hồi phục"],["Researchers followed the growth trajectory of 1,000 infants.","Nghiên cứu"],["The company's trajectory has been upward for five years.","TOEIC"]],
+deviate:[["Do not deviate from the prescribed dose.","Dặn dò bệnh nhân"],["Her growth began to deviate from the normal curve at six months.","Nhi khoa"],["The final report deviated from the original plan.","TOEIC"]],
+consistent:[["The symptoms are consistent with a viral infection.","Chẩn đoán"],["Consistent measurements are more useful than a single visit.","Nhi khoa"],["She has been a consistent performer all year.","TOEIC"]],
+parameter:[["Heart rate and oxygen level are key parameters in intensive care.","Hồi sức"],["The study defined several outcome parameters.","Nghiên cứu"],["Within these parameters, the plan is realistic.","TOEIC"]]});
+DATA.fam=DATA.fam||{};Object.assign(DATA.fam,{
+percentile:["percentile=bách phân vị; percentage=tỷ lệ phần trăm","","","","Từ liên quan: percent (phần trăm). Không có động từ, tính từ, trạng từ cùng gốc."],
+trajectory:["trajectory=quỹ đạo, xu hướng","","","","Không có động từ, tính từ, trạng từ cùng gốc thông dụng."],
+deviate:["deviation=sự lệch; deviant=người hoặc điều lệch chuẩn","deviate=lệch khỏi","deviant=lệch chuẩn"],
+consistent:["consistency=tính nhất quán; độ đặc","consist=gồm có (consist of)","consistent=nhất quán; inconsistent=không nhất quán","consistently=một cách nhất quán"],
+parameter:["parameter=thông số","","parametric=thuộc thông số (thuật ngữ thống kê)","","Từ dùng chủ yếu như danh từ."]});
+for(const k of ["percentile","trajectory","deviate","consistent","parameter"])while(DATA.fam[k].length<5)DATA.fam[k].push("");
+DATA.grammar.push({id:"g20",lvl:"C1",title:"Đảo ngữ để nhấn mạnh và thay 'if'",sum:"Đảo ngữ làm câu trang trọng, nhấn mạnh hơn trong IELTS Writing và y văn: đảo trợ động từ lên trước chủ ngữ.",formula:"Had + S + V3 | Should + S + V | Not only + trợ động từ + S + V | Rarely / Seldom + trợ động từ + S + V",
+points:[
+{h:"Đảo ngữ thay if",t:"Had S V3 = If S had V3. Should S V = If S should V. Were S to V = If S were to V.",ex:[["Had the diagnosis been made earlier, the patient would have survived.","Y văn"],["Should symptoms persist, consult your doctor.","Dặn dò bệnh nhân"]]},
+{h:"Not only ... but also",t:"Đầu câu với Not only thì đảo trợ động từ: Not only does the drug reduce pain, but it also lowers fever.",ex:[["Not only does exercise improve fitness, but it also lifts mood.","IELTS Writing"],["Not only was the trial large, but it was also well designed.","Nghiên cứu"]]},
+{h:"Từ phủ định ở đầu câu",t:"Rarely, seldom, never, hardly, only when + trợ động từ + S + V.",ex:[["Rarely do children develop this condition before the age of five.","Nhi khoa"],["Only when the fever settled was the child allowed home.","Bệnh viện"]]}],
+quiz:[{q:"___ the symptoms persist, return to the clinic.",o:["Should","Would","Did","Had"],a:0,e:"Should S V = If S should V."},{q:"Not only ___ the vaccine safe, but it is also effective.",o:["is","it is","does","was it"],a:0,e:"Not only + is + S: đảo to be."},{q:"Rarely ___ such a severe reaction.",o:["we see","do we see","we do see","see we"],a:1,e:"Rarely + do + S + V."}]});
+const p=DATA.roadmap.find(x=>x.id==="p4")||DATA.roadmap[3];
+let i=p.tasks.findIndex(t=>t[1]==="write");if(i<0)i=p.tasks.length;
+p.tasks.splice(i,0,["Đọc chuỗi Nhi khoa, bậc 5: Biểu đồ tăng trưởng","read","rp5"],["Ngữ pháp: Đảo ngữ","grammar","g20"]);
 })();
 
 </script>
