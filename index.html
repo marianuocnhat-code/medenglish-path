@@ -253,6 +253,8 @@ button svg{width:18px;height:18px;flex:none;vertical-align:middle}
 .card{transition:box-shadow .2s,transform .2s}
 @media (hover:hover){.item.card:hover{transform:translateY(-2px)}}
 
+.say .chip{flex:none}
+
 </style>
 </head>
 <body>
@@ -288,7 +290,7 @@ async function call(input){
 const sample=async(input,o)=>call(input);
 sample.json=async(input)=>{const r=await call(input),t=r.text,a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw new Error("Phản hồi không đúng định dạng, thử lại.");try{return JSON.parse(t.slice(a,b+1));}catch(e){throw new Error("Phản hồi không đúng định dạng, thử lại.");}};
 sample.limits=async()=>({});
-window.STANDALONE=true;window.BUILD="20261222034740";
+window.STANDALONE=true;window.BUILD="20261222035917";
 function checkUpdate(){if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
     if(!j.build||j.build===window.BUILD)return;const u=new URL(location.href);if(u.searchParams.get("v")===j.build)return;
@@ -553,6 +555,193 @@ DATA.roadmap = [
  ["Xem Tiến độ và chọn mục tiêu mới","progress"]]},
 ];
 
+/* ===== Từ khó: linking verbs (lk), phrasal verbs (ph), từ/cụm nâng cao (adv). Trường thứ 8 = ngữ cảnh ===== */
+DATA.vocab.push(
+["seem","/siːm/","linking v","có vẻ, dường như (+ tính từ)","The patient seems anxious about the operation.","lk","B1","Bệnh viện"],
+["appear","/əˈpɪr/","linking v","có vẻ, trông như (+ tính từ)","The wound appears infected and needs cleaning.","lk","B2","Bệnh viện"],
+["remain","/rɪˈmeɪn/","linking v","vẫn còn, giữ nguyên (trạng thái)","Her condition remained stable overnight.","lk","B2","Bệnh viện"],
+["become","/bɪˈkʌm/","linking v","trở nên, trở thành","The cough became worse after midnight.","lk","B1","Bệnh viện"],
+["grow","/ɡroʊ/","linking v","dần trở nên (grow tired, grow worse)","The child grew restless in the waiting room.","lk","B2","Bệnh viện"],
+["turn","/tɜːrn/","linking v","chuyển sang (màu, trạng thái)","His face turned pale when he saw the needle.","lk","B2","Bệnh viện"],
+["prove","/pruːv/","linking v","tỏ ra là, hóa ra là (+ tính từ)","The new treatment proved effective in most patients.","lk","B2","Nghiên cứu, IELTS"],
+["feel","/fiːl/","linking v","cảm thấy (+ tính từ)","I feel dizzy whenever I stand up quickly.","lk","B1","Hỏi bệnh sử"],
+["sound","/saʊnd/","linking v","nghe có vẻ","That sounds serious. How long has it been going on?","lk","B1","Hỏi bệnh sử"],
+["get","/ɡet/","linking v","trở nên (get better, get worse)","If the symptoms get worse, call us immediately.","lk","B1","Dặn dò bệnh nhân"],
+["stay","/steɪ/","linking v","giữ nguyên trạng thái","Stay calm and breathe slowly.","lk","B1","Cấp cứu"],
+["go","/ɡoʊ/","linking v","trở nên (xấu: go numb, go blind, go wrong)","My fingers went numb in the cold.","lk","B2","Hỏi bệnh sử"],
+["come down with","/kʌm daʊn wɪð/","phrasal v","mắc (bệnh)","Three nurses came down with the flu last week.","ph","B1","Bệnh viện"],
+["pass out","/pæs aʊt/","phrasal v","ngất xỉu","He passed out when he saw the blood.","ph","B1","Bệnh viện"],
+["throw up","/θroʊ ʌp/","phrasal v","nôn","The child threw up twice after taking the medicine.","ph","B1","Bệnh viện"],
+["cut down on","/kʌt daʊn ɑːn/","phrasal v","cắt giảm","The doctor told him to cut down on salt and sugar.","ph","B1","Dặn dò bệnh nhân"],
+["get over","/ɡet ˈoʊvər/","phrasal v","hồi phục sau (bệnh), vượt qua","It took her a month to get over the infection.","ph","B1","Bệnh viện"],
+["wear off","/wer ɔːf/","phrasal v","hết tác dụng, nhạt dần","The anesthesia will wear off in about two hours.","ph","B2","Sau phẫu thuật"],
+["kick in","/kɪk ɪn/","phrasal v","bắt đầu có tác dụng","The painkiller should kick in within twenty minutes.","ph","B2","Dặn dò bệnh nhân"],
+["rule out","/ruːl aʊt/","phrasal v","loại trừ","We need a CT scan to rule out a stroke.","ph","B2","Chẩn đoán"],
+["follow up","/ˈfɑːloʊ ʌp/","phrasal v","tái khám, theo dõi tiếp","Please follow up with your GP in two weeks.","ph","B2","Dặn dò bệnh nhân"],
+["turn out","/tɜːrn aʊt/","phrasal v","hóa ra là","The lump turned out to be benign.","ph","B2","Kết quả xét nghiệm"],
+["build up","/bɪld ʌp/","phrasal v","tích tụ, tăng dần","Plaque can build up inside the arteries over many years.","ph","B2","Giải thích bệnh"],
+["hold up","/hoʊld ʌp/","phrasal v","làm chậm trễ","The surgery was held up by a power cut.","ph","B2","Bệnh viện"],
+["take over","/teɪk ˈoʊvər/","phrasal v","tiếp quản, nhận bàn giao","Dr. Lee will take over my patients tomorrow morning.","ph","B1","Bàn giao ca"],
+["go over","/ɡoʊ ˈoʊvər/","phrasal v","xem lại, rà soát","Let's go over your test results together.","ph","B1","Tư vấn bệnh nhân"],
+["give up","/ɡɪv ʌp/","phrasal v","bỏ (thói quen), từ bỏ","Giving up smoking is the best thing you can do for your heart.","ph","B1","Tư vấn bệnh nhân"],
+["break out","/breɪk aʊt/","phrasal v","bùng phát","An outbreak of cholera broke out in the camp.","ph","B2","Y tế công cộng"],
+["carry out","/ˈkæri aʊt/","phrasal v","tiến hành, thực hiện","Researchers carried out a trial on 200 patients.","ph","B2","Nghiên cứu, IELTS"],
+["bring about","/brɪŋ əˈbaʊt/","phrasal v","gây ra, dẫn đến","Technology has brought about major changes in healthcare.","ph","B2","IELTS Writing"],
+["come up with","/kʌm ʌp wɪð/","phrasal v","nghĩ ra, đề xuất","Scientists came up with a new way to detect cancer early.","ph","B2","IELTS Writing"],
+["deal with","/diːl wɪð/","phrasal v","giải quyết, xử lý","Nurses must deal with stress every day.","ph","B1","IELTS Speaking"],
+["end up","/end ʌp/","phrasal v","rốt cuộc, cuối cùng lại","Many patients end up in hospital because they stop taking their medication.","ph","B2","IELTS Writing"],
+["keep up with","/kiːp ʌp wɪð/","phrasal v","theo kịp","It is hard to keep up with new medical research.","ph","B2","IELTS Speaking"],
+["make up for","/meɪk ʌp fɔːr/","phrasal v","bù đắp","Extra training can make up for a lack of experience.","ph","B2","IELTS Writing"],
+["point out","/pɔɪnt aʊt/","phrasal v","chỉ ra","The report points out that costs have doubled.","ph","B2","IELTS Reading"],
+["back up","/bæk ʌp/","phrasal v","ủng hộ, củng cố bằng chứng; sao lưu","The data back up the doctor's diagnosis.","ph","B2","IELTS, TOEIC"],
+["hand in","/hænd ɪn/","phrasal v","nộp","Please hand in your report by Friday.","ph","B1","TOEIC"],
+["fill out","/fɪl aʊt/","phrasal v","điền (biểu mẫu)","Please fill out this form before your appointment.","ph","B1","TOEIC"],
+["run out of","/rʌn aʊt əv/","phrasal v","hết (hàng, thuốc)","The clinic ran out of vaccines by noon.","ph","B1","TOEIC"],
+["set up","/set ʌp/","phrasal v","thiết lập, thành lập","We set up a new patient booking system last month.","ph","B1","TOEIC"],
+["call off","/kɔːl ɔːf/","phrasal v","hủy","The conference was called off because of the storm.","ph","B2","TOEIC"],
+["turn down","/tɜːrn daʊn/","phrasal v","từ chối","She turned down the job offer in Hanoi.","ph","B1","TOEIC"],
+["look into","/lʊk ˈɪntu/","phrasal v","điều tra, xem xét","The committee will look into the patient's complaint.","ph","B2","TOEIC"],
+["put off","/pʊt ɔːf/","phrasal v","trì hoãn","Don't put off your annual check-up.","ph","B1","Đời sống"],
+["take up","/teɪk ʌp/","phrasal v","bắt đầu (một thói quen, môn)","He took up swimming to lower his blood pressure.","ph","B1","IELTS Speaking"],
+["sign up for","/saɪn ʌp fɔːr/","phrasal v","đăng ký","I signed up for an IELTS preparation course.","ph","B1","IELTS Speaking"],
+["work out","/wɜːrk aʊt/","phrasal v","tập thể dục; tìm ra giải pháp","Working out three times a week reduces stress.","ph","B1","IELTS Speaking"],
+["wind down","/waɪnd daʊn/","phrasal v","thư giãn, giảm dần","Try to wind down for an hour before bed.","ph","B2","Tư vấn giấc ngủ"],
+["mitigate","/ˈmɪtɪɡeɪt/","v","giảm nhẹ (tác hại, rủi ro)","Early screening can mitigate the risk of serious complications.","adv","C1","IELTS Writing"],
+["pertinent","/ˈpɜːrtnənt/","adj","thích đáng, liên quan trực tiếp","Please tell us any pertinent medical history.","adv","C1","Hỏi bệnh sử"],
+["concur","/kənˈkɜːr/","v","đồng ý (với ý kiến)","Both specialists concur that surgery is unnecessary.","adv","C1","Hội chẩn"],
+["adhere to","/ədˈhɪr tuː/","v","tuân thủ","Patients who adhere to their treatment plan recover faster.","adv","B2","Dặn dò bệnh nhân"],
+["refrain from","/rɪˈfreɪn frʌm/","v","kiềm chế, tránh","Please refrain from eating or drinking before the test.","adv","B2","Dặn dò bệnh nhân"],
+["elicit","/ɪˈlɪsɪt/","v","khơi gợi, thu được (thông tin, phản ứng)","The nurse used open questions to elicit more detail.","adv","C1","Hỏi bệnh sử"],
+["preclude","/prɪˈkluːd/","v","ngăn cản, loại trừ khả năng","His heart condition precludes major surgery.","adv","C1","Chỉ định phẫu thuật"],
+["contend","/kənˈtend/","v","cho rằng, tranh luận","Critics contend that the trial was too small.","adv","C1","IELTS Reading"],
+["attribute to","/əˈtrɪbjuːt tuː/","v","cho là do","The fall in mortality is attributed to better hygiene.","adv","B2","IELTS Writing"],
+["ensue","/ɪnˈsuː/","v","xảy ra sau đó","A long debate ensued over the new policy.","adv","C1","IELTS Reading"],
+["plausible","/ˈplɔːzəbl/","adj","hợp lý, có vẻ đúng","A virus is the most plausible explanation for his symptoms.","adv","C1","Chẩn đoán"],
+["culminate in","/ˈkʌlmɪneɪt ɪn/","v","đạt đến đỉnh điểm là","Years of research culminated in a new vaccine.","adv","C1","IELTS Reading"],
+["predispose","/ˌpriːdɪˈspoʊz/","v","làm dễ mắc (bệnh)","Genetic factors may predispose people to diabetes.","adv","C1","Giải thích bệnh"]
+);
+
+/* ===== Ngữ pháp ===== */
+DATA.grammar = [
+{id:"g1",lvl:"B1",title:"Linking verbs: động từ nối",sum:"Linking verb nối chủ ngữ với một TÍNH TỪ hoặc DANH TỪ mô tả chủ ngữ, không chỉ hành động. Sau chúng dùng tính từ, không dùng trạng từ.",formula:"S + linking verb + adjective / noun",
+points:[
+{h:"Danh sách hay gặp",t:"be, seem, appear, look, feel, sound, taste, smell, become, get, grow, turn, remain, stay, keep, prove, go (go wrong, go numb).",ex:[["The patient seems very anxious.","Bệnh viện"],["Her skin turned yellow.","Triệu chứng"],["That sounds serious.","Hỏi bệnh sử"]]},
+{h:"Linking verb hay động từ hành động?",t:"Cùng một động từ có thể là hai loại. Nếu thay được bằng 'be' thì đó là linking verb và dùng tính từ. Nếu là hành động thì dùng trạng từ.",ex:[["She looked worried. (looked = was)","Linking: dùng tính từ"],["She looked carefully at the X-ray.","Hành động: dùng trạng từ"],["The soup tastes good. / He tasted the soup carefully.","Đời sống"]]},
+{h:"Get, grow, go + tính từ: thay đổi trạng thái",t:"Get/grow thường chỉ thay đổi dần. Go thường dùng cho thay đổi xấu. Turn dùng cho màu hoặc thay đổi rõ rệt.",ex:[["If the pain gets worse, come back.","Dặn dò bệnh nhân"],["His condition grew critical.","Bệnh án"],["The milk went off. / My fingers went numb.","Triệu chứng"]]}],
+quiz:[{q:"The medicine tastes ___.",o:["bitterly","bitter","bitterness","more bitterly"],a:1,e:"taste là linking verb ở đây nên đi với tính từ: bitter."},
+{q:"The nurse looked ___ at the monitor. (hành động nhìn)",o:["careful","carefully","care","more careful"],a:1,e:"looked ở đây là hành động nên dùng trạng từ carefully."},
+{q:"After the injection, her arm went ___.",o:["numbly","numb","numbness","numbing"],a:1,e:"go + tính từ chỉ thay đổi xấu: go numb."}]},
+{id:"g2",lvl:"B1",title:"Hiện tại hoàn thành và quá khứ đơn",sum:"Hiện tại hoàn thành nối quá khứ với hiện tại (kinh nghiệm, kết quả còn thấy, việc kéo dài đến nay). Quá khứ đơn dùng cho việc đã xong ở thời điểm xác định.",formula:"have/has + V3  |  V2 (+ mốc thời gian đã qua)",
+points:[
+{h:"Dùng hiện tại hoàn thành",t:"Với since/for, ever/never, already/yet/just, so far, recently, this week.",ex:[["I have worked in this hospital since 2020.","IELTS Speaking"],["Has the patient eaten yet?","Bệnh viện"],["We have never seen such a case.","Hội chẩn"]]},
+{h:"Dùng quá khứ đơn",t:"Khi có mốc thời gian cụ thể trong quá khứ: yesterday, last week, in 2019, ago.",ex:[["The patient was admitted yesterday.","Bệnh án"],["I graduated in 2018.","IELTS Speaking"]]},
+{h:"Cặp so sánh",t:"Câu hỏi 'khi nào' dùng quá khứ đơn. Câu nói về kết quả hiện tại dùng hiện tại hoàn thành.",ex:[["I have lost my prescription. (nên giờ tôi không có)","Hiện tại hoàn thành"],["I lost my prescription on Monday.","Quá khứ đơn"]]}],
+quiz:[{q:"She ___ here since 2019.",o:["works","worked","has worked","is working"],a:2,e:"since + mốc thời gian dẫn đến hiện tại: has worked."},
+{q:"The test results ___ last Tuesday.",o:["have arrived","arrived","have been arriving","arrive"],a:1,e:"last Tuesday là mốc cụ thể trong quá khứ: quá khứ đơn."},
+{q:"___ you ever had surgery?",o:["Did","Have","Do","Are"],a:1,e:"ever hỏi về kinh nghiệm: Have you ever + V3."}]},
+{id:"g3",lvl:"B2",title:"Câu điều kiện loại 0, 1, 2, 3 và hỗn hợp",sum:"Điều kiện nói về giả định và kết quả. Loại càng cao càng 'xa thực tế'.",formula:"0: If + hiện tại, hiện tại | 1: If + hiện tại, will + V | 2: If + quá khứ, would + V | 3: If + had V3, would have V3",
+points:[
+{h:"Loại 0 và 1: sự thật và khả năng thật",t:"Loại 0 cho sự thật khoa học. Loại 1 cho khả năng có thật ở tương lai.",ex:[["If you heat ice, it melts.","Loại 0"],["If your fever continues, come back to the clinic.","Loại 1, dặn dò"]]},
+{h:"Loại 2: không có thật ở hiện tại",t:"Dùng If + quá khứ đơn, would + V. Với 'be' dùng were cho mọi ngôi.",ex:[["If I were you, I would see a specialist.","Lời khuyên"],["If we had more nurses, waiting times would fall.","IELTS Writing"]]},
+{h:"Loại 3 và hỗn hợp: trái với quá khứ",t:"Loại 3 nói về quá khứ không thể thay đổi. Hỗn hợp: giả định ở quá khứ, kết quả ở hiện tại. Có thể đảo ngữ: Had + S + V3.",ex:[["If the infection had been treated earlier, he would have recovered.","Loại 3"],["Had the symptoms been recognised sooner, the outcome would have been different.","Đảo ngữ, C1"],["If she had taken her pills, she wouldn't be in hospital now.","Hỗn hợp"]]}],
+quiz:[{q:"If I ___ you, I would take the medicine.",o:["am","was","were","will be"],a:2,e:"Loại 2 dùng were cho mọi ngôi khi cho lời khuyên."},
+{q:"If the ambulance ___ earlier, the patient would have survived.",o:["arrives","arrived","had arrived","would arrive"],a:2,e:"Loại 3: If + had V3."},
+{q:"If you ___ any chest pain, call 115 immediately.",o:["will feel","feel","felt","would feel"],a:1,e:"Loại 1: If + hiện tại đơn, mệnh đề chính có thể là mệnh lệnh."}]},
+{id:"g4",lvl:"B2",title:"Câu bị động trong văn bản y khoa và học thuật",sum:"Bị động nhấn mạnh việc được làm hơn là ai làm. Rất hay gặp trong bệnh án, quy trình, bài báo khoa học.",formula:"be + V3 (+ by agent)",
+points:[
+{h:"Hình thức theo thì",t:"Hiện tại đơn: is/are V3. Quá khứ đơn: was/were V3. Hiện tại hoàn thành: has/have been V3. Tương lai: will be V3. Động từ khuyết thiếu: can/must be V3.",ex:[["The wound was cleaned and dressed.","Ghi chép điều dưỡng"],["The patient has been given 5 mg of morphine.","Bàn giao ca"],["Samples must be stored at 4 degrees.","Quy trình"]]},
+{h:"Khi nào nên dùng bị động",t:"Khi người làm không quan trọng hoặc không biết, hoặc muốn văn phong khách quan như phần Methods trong bài báo.",ex:[["Participants were randomly assigned to two groups.","Methods của nghiên cứu"],["It is believed that stress contributes to heart disease.","IELTS Writing"]]},
+{h:"Bị động với reporting verbs",t:"It is said/believed/reported that... hoặc S + is said/believed to V.",ex:[["The drug is believed to reduce inflammation.","Y văn"],["It has been reported that the side effects are mild.","Báo cáo"]]}],
+quiz:[{q:"The blood samples ___ to the laboratory yesterday.",o:["sent","were sent","have sent","are sending"],a:1,e:"Mẫu máu được gửi: quá khứ bị động were sent."},
+{q:"The patient ___ for observation for 24 hours.",o:["will keep","will be kept","will be keep","keeps"],a:1,e:"Tương lai bị động: will be + V3."},
+{q:"Which sentence is correct?",o:["The drug is believed reduce pain.","The drug believed to reduce pain.","The drug is believed to reduce pain.","The drug is believe to reduce pain."],a:2,e:"S + is believed + to V."}]},
+{id:"g5",lvl:"B2",title:"Mệnh đề quan hệ",sum:"Mệnh đề quan hệ bổ nghĩa cho danh từ. Xác định (không có dấu phẩy) cần cho nghĩa câu. Không xác định (có dấu phẩy) chỉ thêm thông tin.",formula:"noun + who/which/that/whose/where + clause",
+points:[
+{h:"Who, which, that",t:"who cho người, which cho vật, that dùng được cả hai trong mệnh đề xác định. Không dùng that sau dấu phẩy.",ex:[["The nurse who took my blood was very gentle.","Bệnh viện"],["The drug that was approved last year is expensive.","Xác định"],["Aspirin, which reduces fever, is widely available.","Không xác định"]]},
+{h:"Whose và where",t:"whose chỉ sở hữu. where thay cho nơi chốn.",ex:[["The patient whose condition was critical was moved to ICU.","Bệnh viện"],["This is the ward where the infection started.","Báo cáo"]]},
+{h:"Rút gọn mệnh đề quan hệ",t:"Dùng V-ing (chủ động) hoặc V3 (bị động) thay cho who/which + be.",ex:[["Patients suffering from asthma need an inhaler.","V-ing"],["The tests carried out yesterday were normal.","V3"]]}],
+quiz:[{q:"The doctor, ___ wife is a nurse, works in Hue.",o:["who","which","whose","that"],a:2,e:"whose + danh từ chỉ sở hữu."},
+{q:"Insulin, ___ is produced by the pancreas, controls blood sugar.",o:["that","which","who","what"],a:1,e:"Mệnh đề không xác định (có dấu phẩy) không dùng that."},
+{q:"Patients ___ from chronic pain need regular review. (rút gọn)",o:["suffer","suffering","suffered","to suffer"],a:1,e:"Rút gọn chủ động dùng V-ing."}]},
+{id:"g6",lvl:"B1",title:"Động từ khuyết thiếu: lời khuyên, nghĩa vụ, suy đoán",sum:"Modal verbs diễn đạt lời khuyên, nghĩa vụ, khả năng. Cực quan trọng khi giao tiếp với bệnh nhân.",formula:"S + modal + V (nguyên mẫu, không to)",
+points:[
+{h:"Lời khuyên và nghĩa vụ",t:"should (khuyên), had better (nên, nếu không sẽ có hậu quả), must (bắt buộc mạnh), have to (bắt buộc do quy định), mustn't (cấm), don't have to (không cần).",ex:[["You should drink more water.","Lời khuyên"],["You must not drive after taking this medicine.","Cảnh báo"],["You don't have to fast for this test.","Hướng dẫn"]]},
+{h:"Suy đoán: must, might, can't",t:"must be (chắc chắn là), might/may/could be (có thể), can't be (chắc chắn không).",ex:[["It must be an infection. The fever is very high.","Chẩn đoán"],["It might be an allergy.","Chẩn đoán"],["It can't be appendicitis; the pain is on the left.","Chẩn đoán"]]},
+{h:"Suy đoán về quá khứ",t:"must/might/could/can't + have + V3.",ex:[["He might have eaten something contaminated.","Hỏi bệnh sử"],["She can't have taken the pills; the box is full.","Bệnh viện"]]}],
+quiz:[{q:"You ___ smoke in the hospital. It is forbidden.",o:["don't have to","mustn't","needn't","shouldn't to"],a:1,e:"mustn't = cấm. don't have to = không cần."},
+{q:"The rash is spreading. It ___ be an allergic reaction. (có thể)",o:["might","must to","should","has"],a:0,e:"might + V = có thể."},
+{q:"He ___ have forgotten his pills; the box is still full.",o:["must","can","should","will"],a:0,e:"must have V3 = chắc hẳn đã (suy đoán chắc chắn)."}]},
+{id:"g7",lvl:"B2",title:"Câu gián tiếp (reported speech)",sum:"Dùng khi thuật lại lời bệnh nhân hoặc đồng nghiệp, ví dụ trong bệnh án hoặc bàn giao. Lùi một thì và đổi đại từ, trạng từ chỉ thời gian.",formula:"S + said/told sb + (that) + clause lùi thì",
+points:[
+{h:"Lùi thì",t:"hiện tại đơn thành quá khứ đơn, hiện tại hoàn thành thành quá khứ hoàn thành, will thành would, can thành could.",ex:[["'I feel dizzy.' → The patient said (that) she felt dizzy.","Bệnh án"],["'I have taken the pills.' → He said he had taken the pills.",""]]},
+{h:"Câu hỏi gián tiếp",t:"Dùng if/whether cho câu hỏi Yes/No, từ để hỏi giữ nguyên, trật tự như câu trần thuật.",ex:[["He asked if I was allergic to anything.","Hỏi bệnh sử"],["She asked how long the symptoms had lasted.","Hỏi bệnh sử"]]},
+{h:"Mệnh lệnh và lời khuyên",t:"told/asked/advised + O + (not) to V.",ex:[["The doctor advised him to stop smoking.","Tư vấn"],["The nurse told us not to move the patient.","Cấp cứu"]]}],
+quiz:[{q:"'I have a headache,' said the patient. → The patient said he ___ a headache.",o:["has","had","have","is having"],a:1,e:"Lùi thì: has thành had."},
+{q:"She asked me ___ I was taking any medication.",o:["that","if","what","do"],a:1,e:"Câu hỏi Yes/No gián tiếp dùng if/whether."},
+{q:"The doctor advised her ___ more rest.",o:["get","to get","getting","got"],a:1,e:"advise sb to V."}]},
+{id:"g8",lvl:"B2",title:"Danh động từ (V-ing) và động từ nguyên mẫu (to V)",sum:"Một số động từ đi với V-ing, số khác đi với to V, vài động từ đổi nghĩa theo dạng.",formula:"enjoy/avoid/consider + V-ing | want/decide/hope + to V",
+points:[
+{h:"Đi với V-ing",t:"enjoy, avoid, consider, suggest, mind, keep, finish, risk, give up, can't help. Sau giới từ luôn dùng V-ing.",ex:[["Avoid eating spicy food.","Dặn dò"],["She is interested in studying cardiology.","IELTS Speaking"]]},
+{h:"Đi với to V",t:"want, decide, hope, plan, refuse, manage, afford, agree, fail, promise, would like.",ex:[["The patient refused to sign the consent form.","Bệnh viện"],["We managed to stop the bleeding.","Cấp cứu"]]},
+{h:"Đổi nghĩa: remember, stop, try",t:"remember to V (nhớ để làm) khác remember V-ing (nhớ đã làm). stop to V (dừng lại để làm) khác stop V-ing (ngừng hẳn).",ex:[["Remember to take the pills after meals.","Dặn dò"],["I remember seeing the patient yesterday.","Bệnh án"],["He stopped smoking five years ago.","Tư vấn"]]}],
+quiz:[{q:"The doctor suggested ___ a second opinion.",o:["to get","getting","get","got"],a:1,e:"suggest + V-ing."},
+{q:"She decided ___ the job.",o:["accepting","to accept","accept","accepted"],a:1,e:"decide + to V."},
+{q:"Don't forget ___ the door when you leave the ward. (việc cần làm)",o:["locking","to lock","lock","locked"],a:1,e:"forget to V = quên không làm."}]},
+{id:"g9",lvl:"B2",title:"So sánh và mô tả số liệu (IELTS Task 1)",sum:"Cấu trúc so sánh và từ vựng xu hướng giúp bạn mô tả biểu đồ chính xác.",formula:"rise/fall + from X to Y | an increase/decrease of N% | the highest/lowest",
+points:[
+{h:"Xu hướng",t:"Tăng: rise, increase, grow, climb. Giảm: fall, decrease, decline, drop. Ổn định: remain stable, level off. Dùng trạng từ: sharply, gradually, slightly, steadily.",ex:[["The number of admissions rose sharply from 150 to 300.","IELTS Task 1"],["Mortality declined gradually over the period.","IELTS Task 1"]]},
+{h:"Danh từ hoá",t:"There was + a/an + adjective + noun: There was a slight fall in infections.",ex:[["There was a dramatic increase in cases of diabetes.","IELTS Task 1"],["The figure experienced a steady decline.","IELTS Task 1"]]},
+{h:"So sánh",t:"so sánh hơn: more/-er than. So sánh nhất: the most/-est. Gấp bao nhiêu lần: twice/three times as many as.",ex:[["Country A had twice as many admissions as Country C.","IELTS Task 1"],["Heart disease was the leading cause of death.","IELTS Task 1"],["The gap between the two groups widened.","IELTS Task 1"]]}],
+quiz:[{q:"The number of patients rose ___ 200 to 350.",o:["by","from","at","of"],a:1,e:"rise from X to Y."},
+{q:"There was a ___ decline in infections. (giảm từ từ)",o:["gradual","gradually","gradualness","graduate"],a:0,e:"Trước danh từ dùng tính từ: gradual."},
+{q:"Country A had ___ as many cases as Country B. (gấp đôi)",o:["twice","two","double","second"],a:0,e:"twice as many as."}]},
+{id:"g10",lvl:"C1",title:"Đảo ngữ và nhấn mạnh",sum:"Đảo ngữ (trợ động từ đứng trước chủ ngữ) làm câu trang trọng và nhấn mạnh, thường có trong IELTS Writing band 7+.",formula:"Not only / Never / Rarely / Hardly / Only when + auxiliary + S + V",
+points:[
+{h:"Phủ định đứng đầu câu",t:"Never, rarely, seldom, hardly ... when, no sooner ... than, not only ... but also.",ex:[["Rarely do patients recover without treatment.","IELTS Writing"],["Not only did the drug reduce pain, but it also improved sleep.","Y văn"],["Hardly had the surgery begun when the power failed.","Kể chuyện"]]},
+{h:"Only + trạng ngữ",t:"Only when / Only after / Only then + trợ động từ + S + V.",ex:[["Only after the biopsy did we know the diagnosis.","Bệnh viện"],["Only then did she understand how serious it was.","Kể chuyện"]]},
+{h:"Câu chẻ (cleft) để nhấn mạnh",t:"It is/was + thành phần cần nhấn + that ... ; What + clause + is ...",ex:[["It was the delay in treatment that caused the complication.","IELTS Writing"],["What worries me most is the lack of staff.","IELTS Speaking"]]}],
+quiz:[{q:"Never ___ such a rare disease.",o:["I have seen","have I seen","I saw","did I seen"],a:1,e:"Never đứng đầu thì đảo: have I seen."},
+{q:"Not only ___ the pain, but it also lowered the fever.",o:["the drug reduced","did the drug reduce","the drug did reduce","reduced the drug"],a:1,e:"Not only + did + S + V nguyên mẫu."},
+{q:"___ the biopsy did we confirm the diagnosis.",o:["Only after","After only","Only when after","Just before"],a:0,e:"Only after + N + trợ động từ + S + V."}]},
+{id:"g11",lvl:"B2",title:"Từ nối và mệnh đề nhượng bộ",sum:"Từ nối giúp bài viết và bài nói mạch lạc, đúng tiêu chí Coherence trong IELTS.",formula:"Although + clause | Despite + noun/V-ing | However, ... | Therefore, ...",
+points:[
+{h:"Đối lập và nhượng bộ",t:"Although/Even though/While + mệnh đề. Despite/In spite of + danh từ hoặc V-ing. However, ... là câu mới. Whereas dùng để đối chiếu.",ex:[["Although the drug is cheap, it is very effective.","Mệnh đề"],["Despite feeling better, he continued the antibiotics.","Despite + V-ing"],["Urban patients have easy access to care, whereas rural patients often travel for hours.","IELTS Writing"]]},
+{h:"Nguyên nhân, kết quả",t:"because / since / as + mệnh đề; because of / due to + danh từ; therefore, consequently, as a result + câu.",ex:[["The clinic closed due to a lack of funding.","Because of + N"],["Funding was cut; consequently, services were reduced.","Kết quả"]]},
+{h:"Thêm ý, ví dụ, kết luận",t:"Moreover, in addition, furthermore (thêm ý). For instance, such as (ví dụ). In conclusion, to sum up (kết luận).",ex:[["Moreover, regular exercise improves mental health.","IELTS Writing"],["In conclusion, prevention is more cost-effective than treatment.","IELTS Writing"]]}],
+quiz:[{q:"___ the heavy rain, the clinic stayed open.",o:["Although","Despite","However","Because"],a:1,e:"Despite + cụm danh từ."},
+{q:"He was tired. ___, he finished the ward round.",o:["Because","However","Despite","Whereas"],a:1,e:"However + dấu phẩy mở đầu câu mới, nghĩa đối lập."},
+{q:"The surgery was postponed ___ a shortage of staff.",o:["because","due to","although","so"],a:1,e:"due to + danh từ."}]}
+];
+
+/* ===== Đặt câu theo tình huống ===== */
+DATA.sentences = [
+{id:"ss1",lvl:"B1",ctx:"Bệnh viện",sit:"Bệnh nhân hỏi vì sao bác sĩ dặn ăn ít muối. Hãy giải thích ngắn gọn.",use:["cut down on","blood pressure"],sample:"You should cut down on salt because it can raise your blood pressure.",note:"cut down on + danh từ."},
+{id:"ss2",lvl:"B1",ctx:"TOEIC",sit:"Báo với quản lý rằng bạn đã nộp báo cáo trước hạn chót.",use:["hand in","deadline"],sample:"I handed in the report before the deadline.",note:"hand in (nộp) là cụm động từ tách được: hand the report in."},
+{id:"ss3",lvl:"B1",ctx:"Bệnh viện",sit:"Mô tả một bệnh nhân trông mệt và nhợt nhạt.",use:["look","pale"],sample:"The patient looks very tired and pale.",note:"look + tính từ (linking verb), không dùng trạng từ."},
+{id:"ss4",lvl:"B1",ctx:"IELTS Speaking",sit:"Nói bạn đã làm ở bệnh viện này bao lâu.",use:["have","since"],sample:"I have worked in this hospital since 2020.",note:"since + mốc thời gian, dùng hiện tại hoàn thành."},
+{id:"ss5",lvl:"B2",ctx:"Dặn dò bệnh nhân",sit:"Nói với bệnh nhân khi nào thuốc giảm đau bắt đầu có tác dụng và khi nào hết tác dụng.",use:["kick in","wear off"],sample:"The painkiller should kick in within twenty minutes and will wear off after about six hours.",note:"kick in = bắt đầu có tác dụng. wear off = hết dần."},
+{id:"ss6",lvl:"B2",ctx:"IELTS Writing",sit:"Nêu một thay đổi lớn mà công nghệ gây ra cho ngành y.",use:["bring about","significant"],sample:"Technology has brought about significant changes in the way doctors diagnose disease.",note:"bring about + danh từ = gây ra."},
+{id:"ss7",lvl:"B2",ctx:"Kết quả xét nghiệm",sit:"Thông báo khối u hóa ra là lành tính.",use:["turn out","benign"],sample:"The biopsy showed that the lump turned out to be benign.",note:"turn out to be + tính từ hoặc danh từ."},
+{id:"ss8",lvl:"B2",ctx:"IELTS Task 1",sit:"Mô tả số ca nhập viện tăng mạnh từ 150 lên 300 trong giai đoạn 2010 đến 2020.",use:["rose","sharply","from"],sample:"The number of admissions rose sharply from 150 to 300 between 2010 and 2020.",note:"rise from X to Y; trạng từ sharply đứng sau động từ."},
+{id:"ss9",lvl:"B2",ctx:"Bệnh án",sit:"Ghi chú rằng tình trạng bệnh nhân vẫn ổn định qua đêm.",use:["remain","stable"],sample:"The patient's condition remained stable overnight.",note:"remain là linking verb, đi với tính từ stable."},
+{id:"ss10",lvl:"B2",ctx:"TOEIC email",sit:"Báo hủy buổi họp vì bác sĩ trưởng bị ốm.",use:["call off","unfortunately"],sample:"Unfortunately, the meeting has been called off because the head doctor is ill.",note:"call off ở dạng bị động: be called off."},
+{id:"ss11",lvl:"B2",ctx:"Chẩn đoán",sit:"Giải thích cần chụp CT để loại trừ đột quỵ.",use:["rule out","stroke"],sample:"We need a CT scan to rule out a stroke.",note:"rule out + danh từ = loại trừ."},
+{id:"ss12",lvl:"B2",ctx:"Bệnh viện",sit:"Giải thích ca phẫu thuật bị chậm vì mất điện.",use:["hold up","power cut"],sample:"The surgery was held up by a power cut.",note:"be held up by = bị làm chậm bởi."},
+{id:"ss13",lvl:"B2",ctx:"Bàn giao ca",sit:"Nói rằng bác sĩ khác sẽ tiếp quản bệnh nhân của bạn từ ngày mai.",use:["take over","tomorrow"],sample:"Dr. Lee will take over my patients tomorrow morning.",note:"take over + danh từ."},
+{id:"ss14",lvl:"C1",ctx:"IELTS Writing",sit:"Viết một câu có hai vế đối chiếu: ô nhiễm không khí và tập thể dục với bệnh hen.",use:["exacerbate","whereas"],sample:"Air pollution can exacerbate asthma, whereas regular exercise can improve lung function.",note:"whereas dùng để đối chiếu hai vế."},
+{id:"ss15",lvl:"C1",ctx:"Y khoa",sit:"Giả định nhiễm trùng được điều trị sớm hơn thì bệnh nhân đã hồi phục (loại 3).",use:["had","would have"],sample:"If the infection had been treated earlier, the patient would have recovered fully.",note:"If + had V3, would have V3."},
+{id:"ss16",lvl:"C1",ctx:"Y văn",sit:"Dùng đảo ngữ để nói thuốc vừa giảm đau vừa cải thiện giấc ngủ.",use:["Not only","but also"],sample:"Not only did the drug reduce pain, but it also improved sleep.",note:"Not only + did + S + V nguyên mẫu."},
+{id:"ss17",lvl:"C1",ctx:"IELTS Reading",sit:"Nêu rằng nghiên cứu nhiều năm cuối cùng dẫn đến một loại vắc-xin mới.",use:["culminate in","research"],sample:"Years of research culminated in the development of a new vaccine.",note:"culminate in + danh từ."},
+{id:"ss18",lvl:"B2",ctx:"Dặn dò bệnh nhân",sit:"Dặn bệnh nhân tuân thủ phác đồ và tránh ăn uống trước khi xét nghiệm.",use:["adhere to","refrain from"],sample:"Please adhere to your treatment plan and refrain from eating before the test.",note:"adhere to + danh từ; refrain from + V-ing."}
+];
+
+// Lộ trình: thêm việc ngữ pháp và đặt câu vào cuối mỗi giai đoạn trước bài kiểm tra
+(function(){const add={p1:[["Ngữ pháp: Linking verbs","grammar","g1"],["Ngữ pháp: Hiện tại hoàn thành và quá khứ đơn","grammar","g2"],["Đặt câu theo tình huống: cụm động từ cơ bản","sentence","ss1"]],
+p2:[["Ngữ pháp: Câu điều kiện","grammar","g3"],["Ngữ pháp: Câu bị động trong văn bản y khoa","grammar","g4"],["Đặt câu theo tình huống: kết quả xét nghiệm","sentence","ss7"]],
+p3:[["Ngữ pháp: Mệnh đề quan hệ","grammar","g5"],["Ngữ pháp: Mô tả số liệu IELTS Task 1","grammar","g9"],["Đặt câu theo tình huống: IELTS Task 1","sentence","ss8"]],
+p4:[["Ngữ pháp: Đảo ngữ và nhấn mạnh","grammar","g10"],["Đặt câu theo tình huống: câu nâng cao","sentence","ss14"]]};
+for(const p of DATA.roadmap){const q=p.tasks.findIndex(t=>t[1]==="quiz"),a=add[p.id]||[];if(q<0)p.tasks.push(...a);else p.tasks.splice(q,0,...a);}})();
+
 </script>
 <script>
 /* MedEnglish Path – logic và giao diện. Dữ liệu người học: localStorage + db (nếu có). */
@@ -560,7 +749,7 @@ DATA.roadmap = [
 const D=window.DATA, $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS="medenglish.v1", LV=["B1","B2","C1"];
-const blank=()=>({v:1,xp:0,days:{},cards:{},reads:{},quiz:[],writes:[],speaks:[],week:{},level:"B1",newPerDay:10,drafts:{},upd:0});
+const blank=()=>({v:1,xp:0,days:{},cards:{},reads:{},quiz:[],writes:[],speaks:[],week:{},level:"B1",newPerDay:10,drafts:{},gram:{},sent:{},upd:0});
 let S=blank(), cap={sample:null,tts:null,db:null,uid:null}, dbReady=false;
 
 /* ---------- icon ---------- */
@@ -573,7 +762,7 @@ speak:"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z M19 10v2a7 7 0 0 1-1
 quiz:"M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11",
 tutor:"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",
 progress:"M3 3v18h18 M7 14l4-4 3 3 5-6",
-more:"M5 12h.01 M12 12h.01 M19 12h.01",
+grammar:"M4 7V5h16v2 M12 5v14 M9 19h6",more:"M5 12h.01 M12 12h.01 M19 12h.01",
 back:"M15 18l-6-6 6-6",sound:"M11 5 6 9H2v6h4l5 4z M15.5 8.5a5 5 0 0 1 0 7 M19 5a10 10 0 0 1 0 14"};
 const icon=(k,w=1.9)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
 
@@ -618,7 +807,7 @@ const sndBtn=(t,cls="sm")=>canSpeak()?`<button class="${cls} ghost" data-act="sh
 function toast(m){let n=$("#toast");if(!n){n=document.createElement("div");n.id="toast";n.className="toast";document.body.appendChild(n);}n.textContent=m;clearTimeout(n._t);n._t=setTimeout(()=>n.remove(),5000);}
 
 /* ---------- khung điều hướng ---------- */
-const GROUPS=[["Học",[["home","Tổng quan"],["roadmap","Lộ trình"]]],["Luyện tập",[["vocab","Từ vựng"],["read","Đọc"],["write","Viết"],["speak","Nói"],["quiz","Kiểm tra"]]],["Hỗ trợ",[["tutor","Gia sư AI"],["progress","Tiến độ"]]]];
+const GROUPS=[["Học",[["home","Tổng quan"],["roadmap","Lộ trình"]]],["Luyện tập",[["vocab","Từ vựng"],["grammar","Ngữ pháp"],["read","Đọc"],["write","Viết"],["speak","Nói"],["quiz","Kiểm tra"]]],["Hỗ trợ",[["tutor","Gia sư AI"],["progress","Tiến độ"]]]];
 const ALL=GROUPS.flatMap(g=>g[1]);
 let cur="home";
 function header(){
@@ -633,13 +822,13 @@ function renderNav(){
 }
 function route(){const h=(location.hash||"#home").slice(1);cur=ALL.find(x=>x[0]===h)?h:"home";
   const sh=$("#sheet");sh.hidden=true;stopRec();renderNav();views[cur]();window.scrollTo(0,0);}
-window.addEventListener("hashchange",()=>{rd=null;wcur=null;spCur=null;applyPending();route();});
+window.addEventListener("hashchange",()=>{rd=null;wcur=null;spCur=null;gcur=null;scur=null;applyPending();route();});
 const main=()=>$("#main");
 const acts={};
 document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if(!el)return;const f=acts[el.dataset.act];if(f)f(el,e);
   const sh=$("#sheet");if(!sh.hidden&&!e.target.closest(".panel")&&!e.target.closest("[data-act=more]"))sh.hidden=true;});
 acts.more=()=>{const sh=$("#sheet");if(!sh.hidden){sh.hidden=true;return;}
-  sh.innerHTML=`<div class="panel">${["roadmap","quiz","tutor","progress"].map(k=>`<a href="#${k}">${icon(k)}${ALL.find(x=>x[0]===k)[1]}</a>`).join("")}</div>`;sh.hidden=false;};
+  sh.innerHTML=`<div class="panel">${["grammar","roadmap","quiz","tutor","progress"].map(k=>`<a href="#${k}">${icon(k)}${ALL.find(x=>x[0]===k)[1]}</a>`).join("")}</div>`;sh.hidden=false;};
 const views={};
 const pagehead=(t,p,r="")=>`<div class="pagehead"><div class="row"><h1 class="sp">${t}</h1>${r}</div><p>${p}</p></div>`;
 
@@ -660,6 +849,7 @@ function recs(){const out=[],due=dueCards().length,cp=currentPhase();
   if(!S.writes.length)out.push({t:"Viết bài đầu tiên",w:"Chưa có bài viết nào. Claude sẽ sửa lỗi và chỉ cách nâng band.",kind:"write",id:"w1"});
   if(!S.speaks.length)out.push({t:"Thử một câu shadowing",w:"Nói to là cách nhanh nhất để quen miệng với thuật ngữ y khoa.",kind:"shadow"});
   const wb=S.writes.slice(-3).map(x=>x.band).filter(Boolean);if(wb.length>=2&&wb[wb.length-1]<wb[0])out.push({t:"Viết lại một bài cũ",w:"Band viết gần đây đang giảm. Viết lại và so sánh với bản mẫu.",kind:"write"});
+  const ng=D.grammar.find(x=>!S.gram[x.id]&&lvRank(x.lvl)<=lvRank(S.level));if(ng&&!S.gram[ng.id]&&Object.keys(S.gram).length<2)out.push({t:"Học bài ngữ pháp: "+ng.title,w:"Có công thức, ví dụ theo ngữ cảnh và bài tập ngắn.",kind:"grammar",id:ng.id});
   const nx=cp.tasks.findIndex((t,j)=>!taskDone(cp,j));if(nx>=0){const t=cp.tasks[nx];out.push({t:t[0],w:"Việc tiếp theo trong lộ trình "+cp.name.replace(/^.*· /,"")+".",kind:t[1],id:t[2]||""});}
   return out.slice(0,3);}
 function wordOfDay(){const n=Math.floor(new Date(todayS()+"T12:00:00").getTime()/864e5);const pool=D.vocab.filter(v=>v[5]==="med"&&lvRank(v[6])<=lvRank(S.level));return pool[n%pool.length];}
@@ -688,15 +878,17 @@ views.home=function(){
 };
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)location.hash="#"+g.dataset.go;});
 acts.setlevel=el=>{S.level=el.dataset.l;save();views.home();};
-function taskDone(p,j){const t=p.tasks[j];if(S.week[p.id+"_"+j])return true;if(t[1]==="read")return !!S.reads[t[2]];if(t[1]==="write")return S.writes.some(x=>x.id===t[2]);if(t[1]==="speak")return S.speaks.some(x=>x.id===t[2]);return false;}
+function taskDone(p,j){const t=p.tasks[j];if(S.week[p.id+"_"+j])return true;if(t[1]==="read")return !!S.reads[t[2]];if(t[1]==="write")return S.writes.some(x=>x.id===t[2]);if(t[1]==="speak")return S.speaks.some(x=>x.id===t[2]);if(t[1]==="grammar")return !!S.gram[t[2]];if(t[1]==="sentence")return !!S.sent[t[2]];return false;}
 function currentPhase(){const ph=D.roadmap;for(const p of ph)if(!p.tasks.every((_,j)=>taskDone(p,j)))return p;return ph[ph.length-1];}
 let pending=null;
-function openItem(kind,id){pending={kind,id};const h={vocab:"vocab",read:"read",gen:"read",write:"write",speak:"speak",shadow:"speak",quiz:"quiz",tutor:"tutor",progress:"progress"}[kind];if(location.hash==="#"+h){applyPending();route();}else location.hash="#"+h;}
+function openItem(kind,id){pending={kind,id};const h={vocab:"vocab",read:"read",gen:"read",write:"write",speak:"speak",shadow:"speak",quiz:"quiz",tutor:"tutor",progress:"progress",grammar:"grammar",sentence:"grammar"}[kind];if(location.hash==="#"+h){applyPending();route();}else location.hash="#"+h;}
 function applyPending(){const p=pending;pending=null;if(!p)return;
   if(p.kind==="read")rd=D.reads.find(r=>r.id===p.id)||null;
   if(p.kind==="write")wcur=D.writes.find(w=>w.id===p.id)||null;
   if(p.kind==="speak"){spTab="prompts";spCur=p.id;}
-  if(p.kind==="shadow"){spTab="shadow";spCur=null;}}
+  if(p.kind==="shadow"){spTab="shadow";spCur=null;}
+  if(p.kind==="grammar"){gTab="lessons";gcur=D.grammar.find(x=>x.id===p.id)||null;scur=null;}
+  if(p.kind==="sentence"){gTab="sent";scur=D.sentences.find(x=>x.id===p.id)||null;gcur=null;}}
 acts.gotask=el=>openItem(el.dataset.kind,el.dataset.id);
 
 /* ================= LỘ TRÌNH ================= */
@@ -714,6 +906,7 @@ acts.wk=el=>{S.week[el.dataset.k]=el.checked;save();const y=window.scrollY;views
 
 /* ================= TỪ VỰNG / SRS ================= */
 const INTV=[1,2,4,8,16,32,64];
+const CATN={med:"Y khoa",gen:"IELTS, TOEIC",ph:"Cụm động từ",lk:"Linking verb",adv:"Từ nâng cao"};
 const vid=v=>v[0].toLowerCase();
 let vf={cat:"all",lv:"auto"},q=null;
 function inFilter(v){if(vf.cat!=="all"&&v[5]!==vf.cat)return false;if(vf.lv==="auto")return lvRank(v[6])<=lvRank(S.level);return vf.lv==="all"||v[6]===vf.lv;}
@@ -724,8 +917,8 @@ function buildQueue(){const t=todayS(),d=day();
   return shuffle(due).concat(fresh);}
 views.vocab=function(){
   const learned=Object.keys(S.cards).length,mast=Object.values(S.cards).filter(c=>c.box>=4).length;
-  main().innerHTML=pagehead("Từ vựng",`${D.vocab.length} thẻ y khoa và học thuật IELTS, TOEIC. Thẻ bạn nhớ kém sẽ quay lại sớm, thẻ nhớ tốt giãn dần ra tới 64 ngày.`,`<span class="chip">${learned} đã học</span><span class="chip ok">${mast} thuộc chắc</span>`)+
-  `<div class="filters" style="margin-bottom:18px"><label>Nhóm<select id="f_cat" data-act="vf" data-k="cat"><option value="all">Tất cả</option><option value="med">Y khoa</option><option value="gen">IELTS, TOEIC</option></select></label>
+  main().innerHTML=pagehead("Từ vựng",`${D.vocab.length} thẻ: y khoa, IELTS/TOEIC, cụm động từ, linking verbs và từ nâng cao, mỗi thẻ có câu ví dụ theo ngữ cảnh. Thẻ bạn nhớ kém sẽ quay lại sớm, thẻ nhớ tốt giãn dần ra tới 64 ngày.`,`<span class="chip">${learned} đã học</span><span class="chip ok">${mast} thuộc chắc</span>`)+
+  `<div class="filters" style="margin-bottom:18px"><label>Nhóm<select id="f_cat" data-act="vf" data-k="cat"><option value="all">Tất cả</option><option value="med">Y khoa</option><option value="gen">IELTS, TOEIC</option><option value="ph">Cụm động từ (phrasal verbs)</option><option value="lk">Linking verbs</option><option value="adv">Từ nâng cao</option></select></label>
   <label>Level<select id="f_lv" data-act="vf" data-k="lv"><option value="auto">Theo level của tôi (đến ${esc(S.level)})</option><option value="all">Tất cả</option>${LV.map(l=>`<option>${l}</option>`).join("")}</select></label>
   <label>Từ mới mỗi ngày<select id="f_new" data-act="npd">${[5,10,15,20,30].map(n=>`<option ${n===S.newPerDay?"selected":""}>${n}</option>`).join("")}</select></label></div><div id="fc"></div>`;
   $("#f_cat").value=vf.cat;$("#f_lv").value=vf.lv;
@@ -739,7 +932,7 @@ function card(){const box=$("#fc");if(!box)return;
   if(!q.length||q.i>=q.length){box.innerHTML=`<div class="card empty study"><div class="big">✓</div><h2 style="margin:8px 0">Hết thẻ cho hôm nay</h2><p class="muted">Quay lại ngày mai để ôn các thẻ đến hạn. Bạn có thể tăng số từ mới mỗi ngày hoặc đổi bộ lọc ở trên.</p></div>`;return;}
   const v=q[q.i],c=S.cards[vid(v)];
   box.innerHTML=`<div class="study"><div class="row"><div class="meter sp"><i style="width:${q.i/Math.max(q.length,1)*100}%"></i></div><span class="muted small">${q.i+1}/${q.length}</span></div>
-  <div class="fcard ${v[5]}" data-act="flip" tabindex="0" role="button" aria-label="Lật thẻ"><div class="top">${lvChip(v[6])}<span class="chip ${v[5]==="med"?"hot":"plain"}">${v[5]==="med"?"Y khoa":"IELTS, TOEIC"}</span><span class="chip plain">${c?"ôn lại":"từ mới"}</span></div>
+  <div class="fcard ${v[5]}" data-act="flip" tabindex="0" role="button" aria-label="Lật thẻ"><div class="top">${lvChip(v[6])}<span class="chip ${v[5]==="med"?"hot":v[5]==="gen"?"plain":""}">${CATN[v[5]]||v[5]}</span>${v[7]?`<span class="chip plain">${esc(v[7])}</span>`:""}<span class="chip plain">${c?"ôn lại":"từ mới"}</span></div>
    <div><div class="w">${esc(v[0])}</div><div class="ipa">${esc(v[1])} · ${esc(v[2])}</div>
    ${q.shown?`<div class="vi">${esc(v[3])}</div><div class="ex">“${esc(v[4])}”</div>`:`<div class="hint">Nghĩ nghĩa của từ, rồi chạm để lật (Space)</div>`}</div></div>
   <div class="row" style="justify-content:center">${sndBtn(v[0],"sm")}${q.shown?sndBtn(v[4],"sm"):""}</div>
@@ -895,6 +1088,48 @@ acts.tsend=async()=>{const inp=$("#ti"),t=inp.value.trim();if(!t||!cap.sample)re
   try{const r=await cap.sample(`You are a friendly English tutor for a Vietnamese medical professional (current level ${S.level}) preparing for IELTS/TOEIC and medical English. Answer in Vietnamese unless asked to roleplay in English; give English examples. Be concise and practical. If asked to roleplay, stay in character in English and give brief Vietnamese corrections of the learner's English at the end.\n\nConversation so far:\n${hist}\n\nReply to the last learner message.`,{cache:false});
     const a=(r&&r.text)||"";chat.push({r:"assistant",c:a});const p=$("#pend");if(p){p.textContent=a;p.removeAttribute("id");}award("speak",2,0);
   }catch(e){const p=$("#pend");if(p){p.textContent="Lỗi: "+(e.message||e.code||"không gửi được")+". Thử lại sau.";p.removeAttribute("id");}}};
+
+/* ================= NGỮ PHÁP ================= */
+let gTab="lessons",gcur=null,scur=null;
+views.grammar=function(){
+  main().innerHTML=pagehead("Ngữ pháp","Bài học ngắn có công thức, ví dụ theo ngữ cảnh y khoa, IELTS, TOEIC và bài tập. Phần Đặt câu giúp bạn dùng ngay từ khó vào tình huống cụ thể.")+
+  `<div class="tabs"><button class="${gTab==="lessons"?"on":""}" data-act="g-tab" data-t="lessons">Bài học</button><button class="${gTab==="sent"?"on":""}" data-act="g-tab" data-t="sent">Đặt câu theo tình huống</button></div><div id="gp"></div>`;
+  if(gTab==="lessons")gcur?openLesson(gcur):lessonList();else scur?openSent(scur):sentList();};
+acts["g-tab"]=el=>{gTab=el.dataset.t;gcur=null;scur=null;views.grammar();};
+function lessonList(){const list=D.grammar.slice().sort((a,b)=>lvRank(a.lvl)-lvRank(b.lvl));
+  $("#gp").innerHTML=`<div class="list">${list.map(g=>{const s=S.gram[g.id];return `<div class="card item"><div class="grow"><b>${esc(g.title)}</b><p class="muted small" style="margin-bottom:8px">${esc(g.sum)}</p><div class="row" style="gap:6px">${lvChip(g.lvl)}${s?`<span class="chip ok">Bài tập ${s.best}/${s.total}</span>`:""}</div></div><button class="pri" data-act="glopen" data-id="${g.id}">${s?"Học lại":"Học"}</button></div>`;}).join("")}</div>`;}
+acts.glopen=el=>{gcur=D.grammar.find(x=>x.id===el.dataset.id);openLesson(gcur);window.scrollTo(0,0);};
+acts.glback=()=>{gcur=null;views.grammar();};
+function openLesson(g){
+  $("#gp").innerHTML=`<a class="back" data-act="glback">${icon("back")}Danh sách bài</a><div class="row" style="gap:6px;margin-bottom:10px">${lvChip(g.lvl)}</div><h2 style="font-size:26px;margin-bottom:12px">${esc(g.title)}</h2>
+  <div class="card" style="background:var(--accent-soft);border-color:transparent"><p>${esc(g.sum)}</p><p style="margin-top:10px;font:600 17px var(--display)">${esc(g.formula)}</p></div>
+  <div class="stack" style="margin-top:14px">${g.points.map(p=>`<div class="card"><h3>${esc(p.h)}</h3><p class="muted" style="margin:6px 0 8px">${esc(p.t)}</p>${p.ex.map(e=>`<div class="say"><div class="t">${esc(e[0])}</div>${e[1]?`<span class="chip plain">${esc(e[1])}</span>`:""}${sndBtn(e[0])}</div>`).join("")}</div>`).join("")}
+  <div class="card"><h2 style="margin-bottom:14px">Bài tập</h2>${g.quiz.map((qq,i)=>`<div class="q"><b>${i+1}. ${esc(qq.q)}</b>${qq.o.map((o,j)=>`<label class="opt"><input type="radio" name="gq${i}" value="${j}"><span>${esc(o)}</span></label>`).join("")}<div class="exp" id="ge${i}"></div></div>`).join("")}<div class="row"><button class="pri" data-act="gsubmit">Nộp bài</button><span id="gs" class="muted"></span></div></div></div>`;}
+acts.gsubmit=el=>{const g=gcur;let ok=0;g.quiz.forEach((qq,i)=>{const sel=document.querySelector(`input[name=gq${i}]:checked`),v=sel?+sel.value:-1;
+  document.querySelectorAll(`input[name=gq${i}]`).forEach(inp=>{const lab=inp.closest("label");lab.classList.remove("right","wrong");if(+inp.value===qq.a)lab.classList.add("right");else if(+inp.value===v)lab.classList.add("wrong");inp.disabled=true;});
+  if(v===qq.a)ok++;$("#ge"+i).textContent=(v===qq.a?"Đúng. ":"Chưa đúng. ")+qq.e;});
+  const best=Math.max(ok,(S.gram[g.id]||{}).best||0);S.gram[g.id]={best,total:g.quiz.length,date:todayS()};award("gram",10+ok*4);$("#gs").textContent=`${ok}/${g.quiz.length} đúng · +${10+ok*4} XP`;el.disabled=true;};
+function sentList(){const list=D.sentences.slice().sort((a,b)=>lvRank(a.lvl)-lvRank(b.lvl));
+  $("#gp").innerHTML=`<div class="list">${list.map(s=>`<div class="card item"><div class="grow"><div class="row" style="gap:6px;margin-bottom:6px">${lvChip(s.lvl)}<span class="chip plain">${esc(s.ctx)}</span>${S.sent[s.id]?'<span class="chip ok">Đã làm</span>':""}</div><p>${esc(s.sit)}</p><div class="kw" style="margin-top:8px">${s.use.map(u=>`<span class="chip">${esc(u)}</span>`).join("")}</div></div><button class="pri" data-act="sopen" data-id="${s.id}">${S.sent[s.id]?"Làm lại":"Đặt câu"}</button></div>`).join("")}</div>`;}
+acts.sopen=el=>{scur=D.sentences.find(x=>x.id===el.dataset.id);openSent(scur);window.scrollTo(0,0);};
+acts.sback=()=>{scur=null;views.grammar();};
+function openSent(s){
+  $("#gp").innerHTML=`<a class="back" data-act="sback">${icon("back")}Danh sách tình huống</a>
+  <div class="card" style="background:var(--accent-soft);border-color:transparent"><div class="row" style="gap:6px;margin-bottom:8px">${lvChip(s.lvl)}<span class="chip plain">${esc(s.ctx)}</span></div><p style="font:400 19px/1.6 var(--serif)">${esc(s.sit)}</p><div class="eyebrow" style="margin-top:14px">Hãy dùng</div><div class="kw" id="sw" style="margin-top:6px">${s.use.map(u=>`<span class="chip">${esc(u)}</span>`).join("")}</div></div>
+  <textarea id="stx" style="min-height:110px;margin-top:14px" placeholder="Viết câu của bạn bằng tiếng Anh..."></textarea>
+  <div class="row" style="margin-top:10px"><button data-act="scheck">Kiểm tra từ bắt buộc</button><button class="pri" data-act="ssample">Xem câu mẫu</button><button data-act="sfb" ${cap.sample?"":"disabled"}>Nhờ Claude nhận xét</button></div><div id="sres"></div>`;}
+function usedWords(text,use){const t=text.toLowerCase();return use.map(u=>({u,ok:u.toLowerCase().split(/\s+/).every(w=>t.includes(w.length<=3?w:w.slice(0,Math.max(3,w.length-3))))}));}
+acts.scheck=()=>{const s=scur,txt=$("#stx").value;$("#sw").innerHTML=usedWords(txt,s.use).map(x=>`<span class="chip ${x.ok?"ok":"hot"}">${x.ok?"✓":"✗"} ${esc(x.u)}</span>`).join("");};
+function markSent(){if(!S.sent[scur.id]){S.sent[scur.id]=true;award("sent",8);return true;}return false;}
+acts.ssample=()=>{const s=scur,txt=$("#stx").value.trim();if(wc(txt)<4){$("#sres").innerHTML=`<p class="err" style="margin-top:12px">Hãy tự viết một câu trước (ít nhất 4 từ), rồi so sánh với câu mẫu.</p>`;return;}
+  acts.scheck();const first=markSent();
+  $("#sres").innerHTML=`<div class="card fb"><div><div class="row"><h3 class="sp">Câu mẫu</h3>${sndBtn(s.sample)}</div><p style="font:400 19px/1.6 var(--serif);margin-top:6px">${esc(s.sample)}</p></div><p class="muted">${esc(s.note)}</p>${first?'<span class="chip ok" style="justify-self:start">+8 XP</span>':""}</div>`;};
+acts.sfb=async el=>{const s=scur,txt=$("#stx").value.trim(),out=$("#sres");if(wc(txt)<4){out.innerHTML=`<p class="err" style="margin-top:12px">Hãy viết ít nhất một câu.</p>`;return;}
+  acts.scheck();el.disabled=true;out.innerHTML=`<div class="card fb muted">Claude đang nhận xét...</div>`;
+  try{const r=await ask(`You are an English teacher for a Vietnamese medical professional (level ${S.level}). Situation (${s.ctx}): ${s.sit}. The learner must use: ${s.use.join(", ")}. Learner's sentence: """${txt}""". Check grammar, whether required words are used correctly in context, and naturalness. Reply in Vietnamese with English quotes. Return ONLY JSON: {"correct":boolean,"comment":str,"better":str (a corrected or more natural English version)}`);
+    const first=markSent();out.innerHTML=`<div class="card fb"><span class="chip ${r.correct?"ok":"warn"}" style="justify-self:start">${r.correct?"Câu đúng và tự nhiên":"Cần chỉnh một chút"}</span><p>${esc(r.comment)}</p><div><h3>Gợi ý</h3><p style="font:400 19px/1.6 var(--serif);margin-top:6px">${esc(r.better)}</p></div><div><h3>Câu mẫu</h3><p class="muted">${esc(s.sample)}</p></div>${first?'<span class="chip ok" style="justify-self:start">+8 XP</span>':""}</div>`;
+  }catch(e){out.innerHTML=`<p class="err" style="margin-top:12px">Không nhận xét được: ${esc(e.message||e.code||"lỗi")}. Bạn vẫn có thể bấm Xem câu mẫu.</p>`;}
+  el.disabled=false;};
 
 /* ================= TIẾN ĐỘ ================= */
 views.progress=function(){
