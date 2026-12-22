@@ -314,6 +314,15 @@ main button:hover{border-color:var(--sec)}
 main .chip:not(.warn):not(.ok):not(.hot):not(.plain){background:var(--sec-soft);color:var(--sec)}
 body[data-sec="home"] .pagehead h1{color:var(--text)}
 
+/* họ từ */
+.fams{display:grid;gap:8px}
+.fam{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:start;padding:8px 10px;border-radius:10px;background:var(--sec-soft)}
+.fam>b{font:700 13px var(--body);color:var(--sec)}
+.fam .ff{font-weight:700;margin-right:3px}.fam .fv{color:var(--mute);margin-right:12px}
+.fam .fnone{color:var(--mute);font-style:italic;font-size:14px}
+.fam>div>span{display:inline}
+@media(max-width:560px){.fam{grid-template-columns:1fr;gap:2px}}
+
 </style>
 </head>
 <body>
@@ -349,7 +358,7 @@ async function call(input){
 const sample=async(input,o)=>call(input);
 sample.json=async(input)=>{const r=await call(input),t=r.text,a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw new Error("Phản hồi không đúng định dạng, thử lại.");try{return JSON.parse(t.slice(a,b+1));}catch(e){throw new Error("Phản hồi không đúng định dạng, thử lại.");}};
 sample.limits=async()=>({});
-window.STANDALONE=true;window.BUILD="20261222081218";
+window.STANDALONE=true;window.BUILD="20261222083859";
 function checkUpdate(){if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
     if(!j.build||j.build===window.BUILD)return;const u=new URL(location.href);if(u.searchParams.get("v")===j.build)return;
@@ -1186,6 +1195,220 @@ for(const p of DATA.roadmap){const a=add[p.id]||[];let i=p.tasks.findIndex(t=>t[
 
 </script>
 <script>
+/* Họ từ: DATA.fam[từ] = [danh từ, động từ, tính từ, trạng từ]; mỗi ô "dạng=nghĩa; dạng=nghĩa" hoặc "" nếu không có dạng đó trong từ điển.
+   Có thêm phần ghi chú tuỳ chọn ở ô thứ 5. Chỉ ghi dạng có thật. */
+(function(){
+const F={};
+const f=(w,n,v,a,d,note)=>{F[w]=[n||"",v||"",a||"",d||"",note||""]};
+/* y khoa */
+f("fever","fever=sốt","","feverish=hơi sốt, sốt","feverishly=một cách hối hả, cuồng nhiệt (nghĩa bóng)");
+f("cough","cough=cơn ho","cough=ho");
+f("allergy","allergy=dị ứng; allergen=chất gây dị ứng; allergist=bác sĩ dị ứng","","allergic=dị ứng, bị dị ứng");
+f("infection","infection=sự nhiễm trùng","infect=lây nhiễm","infectious=có tính lây; infected=bị nhiễm");
+f("surgery","surgery=phẫu thuật; surgeon=bác sĩ phẫu thuật","","surgical=thuộc phẫu thuật","surgically=bằng phẫu thuật","Động từ thường dùng là operate (on) hoặc perform surgery, không có động từ cùng gốc.");
+f("symptom","symptom=triệu chứng","","symptomatic=có triệu chứng; asymptomatic=không triệu chứng","symptomatically=theo triệu chứng");
+f("prescription","prescription=đơn thuốc; prescriber=người kê đơn","prescribe=kê đơn","prescriptive=mang tính quy định");
+f("fracture","fracture=gãy xương","fracture=làm gãy, bị gãy","fractured=bị gãy");
+f("nausea","nausea=buồn nôn","nauseate=làm buồn nôn","nauseous=buồn nôn; nauseating=gây buồn nôn","nauseatingly=đến mức buồn nôn");
+f("dizziness","dizziness=chóng mặt","","dizzy=chóng mặt","dizzily=choáng váng, loạng choạng");
+f("fatigue","fatigue=sự mệt mỏi","fatigue=làm mệt","fatigued=mệt mỏi; fatiguing=gây mệt");
+f("swelling","swelling=chỗ sưng","swell=sưng lên","swollen=bị sưng");
+f("rash","rash=phát ban","","rash=hấp tấp, liều lĩnh (nghĩa khác: a rash decision)","rashly=hấp tấp","Chú ý: tính từ rash là từ đồng âm khác nghĩa với phát ban.");
+f("blood pressure","blood pressure=huyết áp","","","","Cụm danh từ ghép nên không có dạng khác. Từ liên quan: hypertensive (tăng huyết áp), hypotensive (hạ huyết áp).");
+f("pulse","pulse=mạch","pulse=đập theo nhịp","pulsatile=đập theo nhịp (thuật ngữ)");
+f("side effect","side effect=tác dụng phụ","","","","Cụm danh từ ghép nên không có dạng khác.");
+f("vaccine","vaccine=vắc-xin; vaccination=việc tiêm vắc-xin","vaccinate=tiêm vắc-xin");
+f("admit","admission=sự nhập viện, sự thừa nhận; admittance=sự cho vào","admit=cho nhập viện; thừa nhận","admissible=có thể chấp nhận","admittedly=phải thừa nhận rằng");
+f("discharge","discharge=sự xuất viện; dịch tiết","discharge=cho xuất viện; thải ra");
+f("chest pain","chest pain=đau ngực","","","","Cụm danh từ ghép nên không có dạng khác. Từ liên quan: painful (đau), painfully (một cách đau đớn).");
+f("shortness of breath","breath=hơi thở; breathlessness=sự khó thở","breathe=thở","breathless=hụt hơi","breathlessly=hụt hơi","Cụm này gồm short + breath; họ từ bên cạnh là của breath.");
+f("outpatient","outpatient=bệnh nhân ngoại trú","","outpatient=thuộc ngoại trú (đứng trước danh từ)","","Cụm danh từ ghép.");
+f("hypertension","hypertension=tăng huyết áp; hypertensive=người bị tăng huyết áp","","hypertensive=thuộc tăng huyết áp");
+f("diagnosis","diagnosis=chẩn đoán (số nhiều: diagnoses); diagnostician=bác sĩ chẩn đoán","diagnose=chẩn đoán","diagnostic=thuộc chẩn đoán","diagnostically=về mặt chẩn đoán");
+f("prognosis","prognosis=tiên lượng","prognosticate=tiên lượng (trang trọng)","prognostic=thuộc tiên lượng");
+f("chronic","chronicity=tính mạn tính","","chronic=mạn tính","chronically=một cách mạn tính");
+f("acute","acuteness=mức độ cấp tính; acuity=độ nhạy, độ sắc","","acute=cấp tính","acutely=ở mức độ cấp, rất");
+f("inflammation","inflammation=viêm","inflame=gây viêm","inflammatory=gây viêm, viêm; inflamed=bị viêm");
+f("dosage","dosage=liều lượng; dose=liều","dose=cho liều");
+f("biopsy","biopsy=sinh thiết","biopsy=lấy sinh thiết");
+f("anesthesia","anesthesia=gây mê, gây tê; anesthetic=thuốc mê, thuốc tê; anesthetist=bác sĩ gây mê","anesthetize=gây mê, gây tê","anesthetic=thuộc gây mê");
+f("referral","referral=giấy chuyển tuyến; sự chuyển","refer=chuyển (bệnh nhân)");
+f("vital signs","vitality=sức sống","","vital=sống còn, thiết yếu","vitally=một cách thiết yếu","Cụm vital signs là danh từ ghép; họ từ bên cạnh là của vital.");
+f("palpitation","palpitation=đánh trống ngực","palpitate=đập nhanh, hồi hộp");
+f("benign","benignity=tính lành (ít dùng)","","benign=lành tính","benignly=một cách nhân hậu");
+f("malignant","malignancy=ung thư, khối u ác","","malignant=ác tính");
+f("tumor","tumor=khối u");
+f("remission","remission=thuyên giảm","remit=thuyên giảm, chuyển đi","remittent=từng đợt thuyên giảm");
+f("relapse","relapse=sự tái phát","relapse=tái phát");
+f("immunization","immunization=tiêm chủng; immunity=miễn dịch; immunologist=nhà miễn dịch học","immunize=tiêm chủng, gây miễn dịch","immune=miễn dịch; immunological=thuộc miễn dịch học");
+f("antibiotic","antibiotic=kháng sinh","","antibiotic=thuộc kháng sinh (đứng trước danh từ)");
+f("analgesic","analgesic=thuốc giảm đau; analgesia=sự giảm đau","","analgesic=giảm đau");
+f("risk factor","risk=rủi ro, nguy cơ","risk=đối mặt với rủi ro","risky=nhiều rủi ro","riskily=một cách mạo hiểm","Cụm danh từ ghép; họ từ bên cạnh là của risk.");
+f("mortality","mortality=tỷ lệ tử vong; sự phải chết","","mortal=phải chết, gây chết người","mortally=chí tử");
+f("epidemic","epidemic=dịch bệnh; epidemiology=dịch tễ học; epidemiologist=nhà dịch tễ học","","epidemic=có tính dịch; epidemiological=thuộc dịch tễ học","epidemiologically=về mặt dịch tễ");
+f("rehabilitation","rehabilitation=phục hồi chức năng","rehabilitate=phục hồi","rehabilitative=thuộc phục hồi");
+f("triage","triage=phân loại bệnh nhân","triage=phân loại (bệnh nhân)");
+f("catheter","catheter=ống thông; catheterization=việc đặt ống thông","catheterize=đặt ống thông");
+f("sutures","suture=chỉ khâu; vết khâu","suture=khâu (vết thương)");
+f("inpatient","inpatient=bệnh nhân nội trú","","inpatient=thuộc nội trú (đứng trước danh từ)","","Cụm danh từ ghép.");
+f("metastasis","metastasis=di căn (số nhiều: metastases)","metastasize=di căn","metastatic=thuộc di căn");
+f("contraindication","contraindication=chống chỉ định","contraindicate=chống chỉ định","contraindicated=bị chống chỉ định");
+f("comorbidity","comorbidity=bệnh đồng mắc","","comorbid=đồng mắc");
+f("prevalence","prevalence=tỷ lệ hiện mắc; sự phổ biến","","prevalent=phổ biến, hiện hành");
+f("incidence","incidence=tỷ lệ mới mắc; incident=sự cố","","incidental=ngẫu nhiên, phụ (nghĩa mở rộng)","incidentally=tình cờ (nghĩa mở rộng)");
+f("morbidity","morbidity=bệnh suất","","morbid=bệnh hoạn; u ám","morbidly=một cách bệnh hoạn");
+f("placebo","placebo=giả dược","","placebo=giả dược (đứng trước danh từ: placebo effect)");
+f("randomized controlled trial","randomization=sự ngẫu nhiên hoá","randomize=ngẫu nhiên hoá","random=ngẫu nhiên; randomized=được ngẫu nhiên hoá","randomly=một cách ngẫu nhiên","Cụm danh từ ghép; họ từ bên cạnh là của randomize.");
+f("adverse reaction","reaction=phản ứng; adversity=nghịch cảnh","react=phản ứng","adverse=bất lợi; reactive=có phản ứng","adversely=một cách bất lợi","Cụm danh từ ghép; họ từ bên cạnh là của adverse và react.");
+f("informed consent","consent=sự đồng ý","consent=đồng ý; inform=thông báo","informed=có hiểu biết, được thông tin","","Cụm danh từ ghép; họ từ bên cạnh là của consent và inform.");
+f("palliative care","palliation=sự giảm nhẹ","palliate=làm dịu, giảm nhẹ","palliative=giảm nhẹ");
+f("resuscitation","resuscitation=hồi sức","resuscitate=hồi sức");
+f("intubation","intubation=đặt nội khí quản","intubate=đặt nội khí quản","intubated=đã được đặt nội khí quản");
+f("antibiotic resistance","resistance=sự kháng; sức đề kháng","resist=kháng, chống lại","resistant=kháng thuốc, đề kháng","","Cụm danh từ ghép; họ từ bên cạnh là của resist.");
+f("clinical trial","clinic=phòng khám; clinician=bác sĩ lâm sàng","","clinical=thuộc lâm sàng","clinically=về mặt lâm sàng");
+f("pandemic","pandemic=đại dịch","","pandemic=có tính đại dịch");
+f("indication","indication=chỉ định; dấu hiệu; indicator=chỉ số","indicate=chỉ ra","indicative=cho thấy; indicated=được chỉ định");
+/* chung / học thuật */
+f("deadline","deadline=hạn chót","","","","Không có dạng khác.");
+f("schedule","schedule=lịch trình","schedule=lên lịch","scheduled=theo lịch");
+f("complain","complaint=lời phàn nàn; bệnh (lý do khám)","complain=phàn nàn","complaining=hay phàn nàn");
+f("refund","refund=tiền hoàn lại","refund=hoàn tiền","refundable=có thể hoàn tiền");
+f("attend","attendance=sự tham dự; attendee=người tham dự; attendant=người phục vụ; attention=sự chú ý","attend=tham dự; chăm sóc","attentive=chăm chú","attentively=một cách chăm chú");
+f("reduce","reduction=sự giảm","reduce=giảm","reduced=được giảm; reducible=có thể giảm");
+f("benefit","benefit=lợi ích","benefit=có lợi; được lợi","beneficial=có lợi","beneficially=một cách có lợi");
+f("substantial","substance=chất; nội dung","substantiate=chứng minh bằng bằng chứng","substantial=đáng kể","substantially=đáng kể");
+f("allocate","allocation=sự phân bổ","allocate=phân bổ");
+f("implement","implementation=sự thực hiện","implement=thực hiện","implemented=được thực hiện");
+f("enhance","enhancement=sự nâng cao","enhance=nâng cao","enhanced=được nâng cao");
+f("negotiate","negotiation=cuộc đàm phán; negotiator=người đàm phán","negotiate=đàm phán","negotiable=có thể thương lượng");
+f("comprehensive","comprehension=sự hiểu; comprehensiveness=tính toàn diện","comprehend=hiểu","comprehensive=toàn diện; comprehensible=dễ hiểu","comprehensively=một cách toàn diện");
+f("deteriorate","deterioration=sự xấu đi","deteriorate=xấu đi","deteriorating=đang xấu đi");
+f("whereas","","","","","Liên từ nên không có danh từ, động từ, tính từ, trạng từ cùng gốc.");
+f("consequently","consequence=hệ quả","","consequent=kéo theo; consequential=quan trọng, có hệ quả","consequently=do đó");
+f("sustainable","sustainability=tính bền vững; sustenance=sự nuôi dưỡng","sustain=duy trì","sustainable=bền vững","sustainably=một cách bền vững");
+f("crucial","","","crucial=then chốt","crucially=một cách then chốt");
+f("controversial","controversy=cuộc tranh cãi","","controversial=gây tranh cãi","controversially=gây tranh cãi");
+f("inevitable","inevitability=tính tất yếu","","inevitable=không thể tránh","inevitably=chắc chắn sẽ xảy ra");
+f("undermine","","undermine=làm suy yếu","undermining=làm suy yếu (khi dùng như tính từ)");
+f("exacerbate","exacerbation=sự trầm trọng thêm; đợt cấp (bệnh)","exacerbate=làm trầm trọng thêm");
+f("alleviate","alleviation=sự làm dịu","alleviate=làm dịu");
+f("scrutiny","scrutiny=sự xem xét kỹ lưỡng","scrutinize=xem xét kỹ lưỡng");
+f("ubiquitous","ubiquity=tính phổ biến khắp nơi","","ubiquitous=có mặt khắp nơi","ubiquitously=ở khắp mọi nơi");
+f("ameliorate","amelioration=sự cải thiện","ameliorate=cải thiện","ameliorative=có tác dụng cải thiện");
+/* linking verbs */
+f("seem","","seem=có vẻ","seeming=bề ngoài (ít dùng)","seemingly=dường như");
+f("appear","appearance=vẻ ngoài; sự xuất hiện","appear=có vẻ; xuất hiện; disappear=biến mất","apparent=rõ ràng, hiển nhiên","apparently=hình như; rõ ràng");
+f("remain","remains=phần còn lại; remainder=phần còn lại","remain=vẫn còn","remaining=còn lại");
+f("become","","become=trở nên","becoming=hợp, thích hợp (nghĩa mở rộng)");
+f("grow","growth=sự tăng trưởng","grow=dần trở nên; lớn lên","growing=đang tăng; grown=đã trưởng thành");
+f("turn","turn=lượt; sự chuyển","turn=chuyển sang");
+f("prove","proof=bằng chứng","prove=tỏ ra là; chứng minh","proven=đã được chứng minh");
+f("feel","feeling=cảm giác","feel=cảm thấy");
+f("sound","sound=âm thanh","sound=nghe có vẻ","sound=vững chắc, lành mạnh","soundly=ngon (ngủ ngon), vững chắc");
+f("get","","get=trở nên; nhận");
+f("stay","stay=thời gian ở lại","stay=giữ nguyên; ở lại");
+f("go","go=lượt, lần","go=trở nên xấu; đi","gone=đã đi mất");
+/* cụm động từ: động từ là chính cụm; danh từ/tính từ nếu có */
+f("come down with","","come down with=mắc (bệnh)");
+f("pass out","","pass out=ngất xỉu");
+f("throw up","","throw up=nôn");
+f("cut down on","","cut down on=cắt giảm");
+f("get over","","get over=hồi phục sau");
+f("wear off","","wear off=hết tác dụng");
+f("kick in","","kick in=bắt đầu có tác dụng");
+f("rule out","","rule out=loại trừ");
+f("follow up","follow-up=lần tái khám, sự theo dõi tiếp","follow up=tái khám, theo dõi tiếp","follow-up=tiếp theo (đứng trước danh từ: follow-up visit)");
+f("turn out","turnout=số người tham dự","turn out=hóa ra là");
+f("build up","build-up=sự tích tụ","build up=tích tụ");
+f("hold up","holdup=sự trì hoãn","hold up=làm chậm trễ");
+f("take over","takeover=sự tiếp quản","take over=tiếp quản");
+f("go over","","go over=xem lại, rà soát");
+f("give up","","give up=từ bỏ");
+f("break out","outbreak=sự bùng phát","break out=bùng phát");
+f("carry out","","carry out=tiến hành");
+f("bring about","","bring about=gây ra");
+f("come up with","","come up with=nghĩ ra");
+f("deal with","deal=thỏa thuận; dealer=người buôn","deal with=giải quyết, xử lý");
+f("end up","","end up=rốt cuộc");
+f("keep up with","","keep up with=theo kịp");
+f("make up for","","make up for=bù đắp");
+f("point out","","point out=chỉ ra");
+f("back up","backup=bản sao lưu; sự hỗ trợ","back up=ủng hộ; sao lưu","backup=dự phòng (đứng trước danh từ)");
+f("hand in","","hand in=nộp");
+f("fill out","","fill out=điền (biểu mẫu)");
+f("run out of","","run out of=hết");
+f("set up","setup=cách bố trí, thiết lập","set up=thiết lập, thành lập");
+f("call off","","call off=hủy");
+f("turn down","","turn down=từ chối; vặn nhỏ");
+f("look into","","look into=điều tra");
+f("put off","","put off=trì hoãn");
+f("take up","","take up=bắt đầu (thói quen, môn)");
+f("sign up for","sign-up=sự đăng ký","sign up for=đăng ký");
+f("work out","workout=buổi tập thể dục","work out=tập thể dục; tìm ra giải pháp");
+f("wind down","","wind down=thư giãn, giảm dần");
+/* nâng cao */
+f("mitigate","mitigation=sự giảm nhẹ","mitigate=giảm nhẹ","mitigating=giảm nhẹ (mitigating factors)");
+f("pertinent","pertinence=tính thích đáng","","pertinent=thích đáng, liên quan","pertinently=một cách thích đáng");
+f("concur","concurrence=sự đồng ý; sự trùng hợp","concur=đồng ý","concurrent=đồng thời","concurrently=đồng thời");
+f("adhere to","adherence=sự tuân thủ; adherent=người tuân theo","adhere to=tuân thủ; adhere=dính chặt","adherent=bám dính, tuân theo; adhesive=có chất dính");
+f("refrain from","refrain=điệp khúc (nghĩa khác)","refrain from=kiềm chế, tránh");
+f("elicit","elicitation=sự khơi gợi (ít dùng)","elicit=khơi gợi, thu được");
+f("preclude","preclusion=sự ngăn cản (hiếm)","preclude=ngăn cản, loại trừ");
+f("contend","contention=luận điểm; sự tranh cãi; contender=người tranh đua","contend=cho rằng; tranh đua","contentious=hay gây tranh cãi","contentiously=một cách gây tranh cãi");
+f("attribute to","attribute=thuộc tính; attribution=sự quy cho","attribute to=cho là do","attributable=có thể quy cho");
+f("ensue","","ensue=xảy ra sau đó","ensuing=xảy ra sau đó");
+f("plausible","plausibility=tính hợp lý","","plausible=hợp lý; implausible=khó tin","plausibly=một cách hợp lý");
+f("culminate in","culmination=đỉnh điểm","culminate in=đạt đến đỉnh điểm");
+f("predispose","predisposition=khuynh hướng dễ mắc","predispose=làm dễ mắc","predisposed=dễ mắc");
+/* học thuật chung */
+f("analyse","analysis=sự phân tích; analyst=nhà phân tích","analyse=phân tích","analytical=thuộc phân tích","analytically=một cách phân tích");
+f("assume","assumption=giả định","assume=cho rằng","assumed=được cho là");
+f("concept","concept=khái niệm; conception=sự hình dung; sự thụ thai","conceive=hình dung; thụ thai; conceptualise=khái niệm hoá","conceptual=thuộc khái niệm","conceptually=về mặt khái niệm");
+f("constitute","constitution=thể trạng; hiến pháp; constituent=thành phần","constitute=cấu thành, chiếm","constitutional=thuộc thể trạng, hiến pháp","constitutionally=về thể trạng; theo hiến pháp");
+f("derive","derivation=sự bắt nguồn; derivative=chất dẫn xuất","derive=bắt nguồn, thu được","derivative=phái sinh");
+f("evaluate","evaluation=sự đánh giá; evaluator=người đánh giá","evaluate=đánh giá","evaluative=mang tính đánh giá");
+f("indicate","indication=dấu hiệu, chỉ định; indicator=chỉ số","indicate=chỉ ra, cho thấy","indicative=cho thấy");
+f("interpret","interpretation=cách diễn giải; interpreter=thông dịch viên","interpret=giải thích, diễn giải","interpretive=mang tính diễn giải");
+f("sufficient","sufficiency=sự đủ","suffice=đủ","sufficient=đủ; insufficient=không đủ","sufficiently=một cách đầy đủ");
+f("estimate","estimate=ước tính; estimation=sự ước lượng","estimate=ước tính","estimated=được ước tính");
+f("occur","occurrence=sự xảy ra","occur=xảy ra");
+f("require","requirement=yêu cầu","require=đòi hỏi, cần","required=bắt buộc; requisite=cần thiết");
+f("identify","identification=sự nhận diện; identity=danh tính; identifier=mã nhận dạng","identify=xác định","identifiable=có thể nhận diện");
+f("obtain","","obtain=thu được","obtainable=có thể thu được");
+/* gốc từ y khoa: ví dụ các từ chứa gốc */
+f("hyper-","hypertension=tăng huyết áp; hyperglycemia=tăng đường huyết","","hypertensive=thuộc tăng huyết áp; hyperglycemic=tăng đường huyết","","Tiền tố, không phải từ độc lập; ô này liệt kê các từ chứa tiền tố.");
+f("hypo-","hypotension=hạ huyết áp; hypoglycemia=hạ đường huyết","","hypotensive=hạ huyết áp; hypoglycemic=hạ đường huyết","","Tiền tố, không phải từ độc lập; ô này liệt kê các từ chứa tiền tố.");
+f("-itis","arthritis=viêm khớp; tonsillitis=viêm amiđan; appendicitis=viêm ruột thừa","","arthritic=thuộc viêm khớp","","Hậu tố, không phải từ độc lập; ô này liệt kê các từ chứa hậu tố.");
+f("-ectomy","appendectomy=cắt ruột thừa; tonsillectomy=cắt amiđan; mastectomy=cắt tuyến vú","","","","Hậu tố danh từ, không có dạng động từ hay tính từ cùng gốc.");
+f("cardio-","cardiology=tim mạch học; cardiologist=bác sĩ tim mạch","","cardiac=thuộc tim; cardiovascular=thuộc tim mạch","","Tiền tố, không phải từ độc lập.");
+f("neuro-","neurology=thần kinh học; neuron=nơron; neurologist=bác sĩ thần kinh","","neurological=thuộc thần kinh học; neural=thuộc thần kinh","neurologically=về mặt thần kinh","Tiền tố, không phải từ độc lập.");
+f("-emia","anemia=thiếu máu; leukemia=bệnh bạch cầu; septicemia=nhiễm trùng huyết","","anemic=thiếu máu; leukemic=thuộc bệnh bạch cầu","","Hậu tố, không phải từ độc lập.");
+f("-algia","neuralgia=đau dây thần kinh; myalgia=đau cơ; arthralgia=đau khớp","","neuralgic=thuộc đau dây thần kinh","","Hậu tố, không phải từ độc lập.");
+f("dys-","dyspnea=khó thở; dysphagia=khó nuốt","","dyspneic=khó thở; dysphagic=khó nuốt","","Tiền tố, không phải từ độc lập.");
+f("tachy-","tachycardia=nhịp tim nhanh; tachypnea=thở nhanh","","tachycardic=có nhịp tim nhanh","","Tiền tố, không phải từ độc lập.");
+/* nhi khoa */
+f("infant","infant=trẻ nhũ nhi; infancy=thời kỳ nhũ nhi","","infantile=thuộc trẻ nhỏ; trẻ con","","");
+f("toddler","toddler=trẻ tập đi","toddle=đi chập chững");
+f("newborn","newborn=trẻ mới sinh","","newborn=mới sinh");
+f("milestone","milestone=mốc phát triển");
+f("colic","colic=cơn đau quặn","","colicky=hay đau quặn, khóc dỗi");
+f("teething","teething=sự mọc răng; teeth=răng","teethe=mọc răng");
+f("weaning","weaning=sự cai sữa","wean=cai sữa");
+f("jaundice","jaundice=vàng da","","jaundiced=bị vàng da; bi quan, cay độc");
+/* thiên nhiên */
+f("ecosystem","ecosystem=hệ sinh thái; ecology=sinh thái học; ecologist=nhà sinh thái học","","ecological=thuộc sinh thái","ecologically=về mặt sinh thái");
+f("habitat","habitat=môi trường sống; habitation=sự cư trú","inhabit=cư trú","habitable=có thể ở được; inhabited=có người ở");
+f("species","species=loài (số ít và số nhiều giống nhau)","","","","Không có động từ, tính từ hay trạng từ cùng gốc thông dụng.");
+f("predator","predator=động vật săn mồi; predation=sự săn mồi","prey=săn mồi (prey on)","predatory=săn mồi");
+f("hibernate","hibernation=sự ngủ đông","hibernate=ngủ đông");
+f("migrate","migration=sự di cư; migrant=người hoặc loài di cư","migrate=di cư","migratory=có tính di cư");
+f("photosynthesis","photosynthesis=quang hợp","photosynthesize=quang hợp","photosynthetic=thuộc quang hợp");
+f("biodiversity","biodiversity=đa dạng sinh học; diversity=sự đa dạng","diversify=đa dạng hoá","diverse=đa dạng");
+DATA.fam=F;
+})();
+
+</script>
+<script>
 /* MedEnglish Path – logic và giao diện. Dữ liệu người học: localStorage + db (nếu có). */
 (function(){
 const D=window.DATA, $=s=>document.querySelector(s);
@@ -1372,6 +1595,10 @@ views.vocab=function(){
 document.addEventListener("change",e=>{const el=e.target.closest("[data-act]");if(!el)return;
   if(el.dataset.act==="vf"){vf[el.dataset.k]=el.value;views.vocab();}
   if(el.dataset.act==="npd"){S.newPerDay=+el.value;save();views.vocab();}});
+const FAMN=[["Danh từ","n"],["Động từ","v"],["Tính từ","adj"],["Trạng từ","adv"]];
+function famHtml(v){const f=D.fam&&D.fam[vid(v)];if(!f)return "";
+  const rows=FAMN.map((x,i)=>{const t=f[i];return `<div class="fam ${x[1]}"><b>${x[0]}</b><div>${t?t.split("; ").map(p=>{const k=p.indexOf("=");return k<0?esc(p):`<span class="ff">${esc(p.slice(0,k))}</span> <span class="fv">${esc(p.slice(k+1))}</span>`}).join(""):`<span class="fnone">Không có dạng này</span>`}</div></div>`}).join("");
+  return `<div class="card"><div class="eyebrow" style="margin-bottom:8px">Họ từ</div><div class="fams">${rows}</div>${f[4]?`<p class="muted small" style="margin-top:8px">${esc(f[4])}</p>`:""}</div>`;}
 const nextIv=(c,g)=>{const b=c?c.box:0;if(g===0)return "Học lại";if(g===1)return "1 ngày";const nb=Math.min(6,b+(g===3?2:1));return INTV[nb]+" ngày";};
 function card(){const box=$("#fc");if(!box)return;
   if(!q.length||q.i>=q.length){box.innerHTML=`<div class="card empty study"><div class="big">✓</div><h2 style="margin:8px 0">Hết thẻ cho hôm nay</h2><p class="muted">Quay lại ngày mai để ôn các thẻ đến hạn. Bạn có thể tăng số từ mới mỗi ngày hoặc đổi bộ lọc ở trên.</p></div>`;return;}
@@ -1381,6 +1608,7 @@ function card(){const box=$("#fc");if(!box)return;
    <div><div class="w">${esc(v[0])}</div><div class="ipa">${v[1]?esc(v[1])+" · ":""}${esc(v[2])}</div>
    ${q.shown?`<div class="vi">${esc(v[3])}</div><div class="ex">“${esc(v[4])}”</div>`:`<div class="hint">Nghĩ nghĩa của từ, rồi chạm để lật (Space)</div>`}</div></div>
   <div class="row" style="justify-content:center">${sndBtn(v[0],"sm")}${q.shown?sndBtn(v[4],"sm"):""}</div>
+  ${q.shown?famHtml(v):""}
   ${q.shown&&D.more&&D.more[vid(v)]?`<div class="card"><div class="eyebrow" style="margin-bottom:6px">Thêm câu ví dụ theo ngữ cảnh</div>${D.more[vid(v)].map(e=>`<div class="say"><div class="t">${esc(e[0])}</div><span class="chip plain">${esc(e[1])}</span>${sndBtn(e[0])}</div>`).join("")}</div>`:""}
   ${q.shown?`<div class="grades"><button class="g0" data-act="grade" data-g="0">Quên<small>${nextIv(c,0)}</small></button><button class="g1" data-act="grade" data-g="1">Khó<small>${nextIv(c,1)}</small></button><button class="g2" data-act="grade" data-g="2">Nhớ<small>${nextIv(c,2)}</small></button><button class="g3" data-act="grade" data-g="3">Dễ<small>${nextIv(c,3)}</small></button></div>`:`<button class="pri" data-act="flip">Hiện đáp án</button>`}</div>`;}
 acts.flip=()=>{if(!q||q.shown||!q.length||q.i>=q.length)return;q.shown=true;card();};
