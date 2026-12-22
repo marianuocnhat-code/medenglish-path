@@ -271,6 +271,49 @@ button svg{width:18px;height:18px;flex:none;vertical-align:middle}
 @media (max-width:1000px){.tracks{grid-template-columns:1fr}}
 @media (max-width:820px){.glpanel{position:fixed;left:12px;right:12px;bottom:82px;top:auto;z-index:18;max-height:46vh;overflow:auto}.glpanel.empty{display:none}}
 
+/* ---- màu theo phần ---- */
+:root{--c-home:#2a52e4;--cs-home:#e8edfd;--c-roadmap:#b45309;--cs-roadmap:#fdf0d5;--c-vocab:#6d3fe0;--cs-vocab:#efe8fd;--c-grammar:#0a7f7c;--cs-grammar:#dcf5f3;--c-read:#c2410c;--cs-read:#fde9dd;--c-write:#be185d;--cs-write:#fce4ef;--c-speak:#1d6fd1;--cs-speak:#e0eefc;--c-quiz:#15803d;--cs-quiz:#dcf5e4;--c-tutor:#4f46e5;--cs-tutor:#e6e5fc;--c-progress:#0e7490;--cs-progress:#d9f2f8;}
+:root[data-theme="dark"]{--c-home:#7d9bff;--cs-home:#1a2b58;--c-roadmap:#f2b45a;--cs-roadmap:#3a2c10;--c-vocab:#b69cff;--cs-vocab:#2a1f52;--c-grammar:#4fd6cf;--cs-grammar:#10393a;--c-read:#ff9a6b;--cs-read:#42210f;--c-write:#ff8cbc;--cs-write:#431a2f;--c-speak:#6fb2ff;--cs-speak:#16304f;--c-quiz:#5fdc8d;--cs-quiz:#12391f;--c-tutor:#9da0ff;--cs-tutor:#25264f;--c-progress:#52d0ea;--cs-progress:#0f3641;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-home:#7d9bff;--cs-home:#1a2b58;--c-roadmap:#f2b45a;--cs-roadmap:#3a2c10;--c-vocab:#b69cff;--cs-vocab:#2a1f52;--c-grammar:#4fd6cf;--cs-grammar:#10393a;--c-read:#ff9a6b;--cs-read:#42210f;--c-write:#ff8cbc;--cs-write:#431a2f;--c-speak:#6fb2ff;--cs-speak:#16304f;--c-quiz:#5fdc8d;--cs-quiz:#12391f;--c-tutor:#9da0ff;--cs-tutor:#25264f;--c-progress:#52d0ea;--cs-progress:#0f3641;}}
+#nav a[href="#home"],#tabbar a[href="#home"],.panel a[href="#home"]{--c:var(--c-home);--cs:var(--cs-home)}
+body[data-sec="home"]{--sec:var(--c-home);--sec-soft:var(--cs-home)}
+#nav a[href="#roadmap"],#tabbar a[href="#roadmap"],.panel a[href="#roadmap"]{--c:var(--c-roadmap);--cs:var(--cs-roadmap)}
+body[data-sec="roadmap"]{--sec:var(--c-roadmap);--sec-soft:var(--cs-roadmap)}
+#nav a[href="#vocab"],#tabbar a[href="#vocab"],.panel a[href="#vocab"]{--c:var(--c-vocab);--cs:var(--cs-vocab)}
+body[data-sec="vocab"]{--sec:var(--c-vocab);--sec-soft:var(--cs-vocab)}
+#nav a[href="#grammar"],#tabbar a[href="#grammar"],.panel a[href="#grammar"]{--c:var(--c-grammar);--cs:var(--cs-grammar)}
+body[data-sec="grammar"]{--sec:var(--c-grammar);--sec-soft:var(--cs-grammar)}
+#nav a[href="#read"],#tabbar a[href="#read"],.panel a[href="#read"]{--c:var(--c-read);--cs:var(--cs-read)}
+body[data-sec="read"]{--sec:var(--c-read);--sec-soft:var(--cs-read)}
+#nav a[href="#write"],#tabbar a[href="#write"],.panel a[href="#write"]{--c:var(--c-write);--cs:var(--cs-write)}
+body[data-sec="write"]{--sec:var(--c-write);--sec-soft:var(--cs-write)}
+#nav a[href="#speak"],#tabbar a[href="#speak"],.panel a[href="#speak"]{--c:var(--c-speak);--cs:var(--cs-speak)}
+body[data-sec="speak"]{--sec:var(--c-speak);--sec-soft:var(--cs-speak)}
+#nav a[href="#quiz"],#tabbar a[href="#quiz"],.panel a[href="#quiz"]{--c:var(--c-quiz);--cs:var(--cs-quiz)}
+body[data-sec="quiz"]{--sec:var(--c-quiz);--sec-soft:var(--cs-quiz)}
+#nav a[href="#tutor"],#tabbar a[href="#tutor"],.panel a[href="#tutor"]{--c:var(--c-tutor);--cs:var(--cs-tutor)}
+body[data-sec="tutor"]{--sec:var(--c-tutor);--sec-soft:var(--cs-tutor)}
+#nav a[href="#progress"],#tabbar a[href="#progress"],.panel a[href="#progress"]{--c:var(--c-progress);--cs:var(--cs-progress)}
+body[data-sec="progress"]{--sec:var(--c-progress);--sec-soft:var(--cs-progress)}
+body{--sec:var(--accent);--sec-soft:var(--accent-soft)}
+#nav a svg,#tabbar a svg{color:var(--c)}
+#nav a{border-left:3px solid transparent}
+#nav a:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
+#nav a.on{background:var(--c);color:#fff;border-left-color:#fff}
+#nav a.on svg{color:#fff}
+:root[data-theme="dark"] #nav a.on{color:#0a1220}:root[data-theme="dark"] #nav a.on svg{color:#0a1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #nav a.on,:root:not([data-theme="light"]) #nav a.on svg{color:#0a1220}}
+#tabbar a.on{color:var(--c);background:var(--cs)}
+.pagehead{border-left:6px solid var(--sec);padding-left:14px}
+.pagehead h1{color:var(--sec)}
+main .card{border-top:4px solid var(--sec)}
+main button.pri{background:var(--sec);border-color:var(--sec);color:#fff}
+:root[data-theme="dark"] main button.pri{color:#0a1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main button.pri{color:#0a1220}}
+main button:hover{border-color:var(--sec)}
+main .chip:not(.warn):not(.ok):not(.hot):not(.plain){background:var(--sec-soft);color:var(--sec)}
+body[data-sec="home"] .pagehead h1{color:var(--text)}
+
 </style>
 </head>
 <body>
@@ -306,7 +349,7 @@ async function call(input){
 const sample=async(input,o)=>call(input);
 sample.json=async(input)=>{const r=await call(input),t=r.text,a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw new Error("Phản hồi không đúng định dạng, thử lại.");try{return JSON.parse(t.slice(a,b+1));}catch(e){throw new Error("Phản hồi không đúng định dạng, thử lại.");}};
 sample.limits=async()=>({});
-window.STANDALONE=true;window.BUILD="20261222065425";
+window.STANDALONE=true;window.BUILD="20261222081218";
 function checkUpdate(){if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
     if(!j.build||j.build===window.BUILD)return;const u=new URL(location.href);if(u.searchParams.get("v")===j.build)return;
@@ -1221,7 +1264,7 @@ function renderNav(){
   const main5=["home","vocab","read","write","speak"],more=!main5.includes(cur);
   $("#tabbar").innerHTML=main5.map(k=>`<a href="#${k}" class="${k===cur?"on":""}">${icon(k)}<span>${ALL.find(x=>x[0]===k)[1]}</span></a>`).join("")+`<button class="${more?"on":""}" data-act="more" aria-label="Thêm">${icon("more",3)}<span>Thêm</span></button>`;
 }
-function route(){const h=(location.hash||"#home").slice(1);cur=ALL.find(x=>x[0]===h)?h:"home";
+function route(){const h=(location.hash||"#home").slice(1);cur=ALL.find(x=>x[0]===h)?h:"home";document.body.dataset.sec=cur;
   const sh=$("#sheet");sh.hidden=true;stopRec();renderNav();views[cur]();window.scrollTo(0,0);}
 window.addEventListener("hashchange",()=>{rd=null;wcur=null;spCur=null;gcur=null;scur=null;applyPending();route();});
 const main=()=>$("#main");
