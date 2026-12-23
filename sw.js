@@ -1,5 +1,5 @@
-/* MedEnglish service worker. Bản dựng: 20261223153148 . Mạng trước, bộ nhớ đệm khi mất mạng, nên luôn nhận bản mới khi có mạng. */
-const CACHE="medenglish-20261223153148";
+/* MedEnglish service worker. Bản dựng: 20261223225646 . Mạng trước, bộ nhớ đệm khi mất mạng, nên luôn nhận bản mới khi có mạng. */
+const CACHE="medenglish-20261223225646";
 const SHELL=["./","./index.html","./manifest.webmanifest","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k.startsWith("medenglish-")).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

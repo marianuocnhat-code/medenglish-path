@@ -382,7 +382,7 @@ async function call(input){
 const sample=async(input,o)=>call(input);
 sample.json=async(input)=>{const r=await call(input),t=r.text,a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw new Error("Phản hồi không đúng định dạng, thử lại.");try{return JSON.parse(t.slice(a,b+1));}catch(e){throw new Error("Phản hồi không đúng định dạng, thử lại.");}};
 sample.limits=async()=>({});
-window.STANDALONE=true;window.BUILD="20261223153148";
+window.STANDALONE=true;window.BUILD="20261223225646";
 function checkUpdate(){if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
     if(!j.build||j.build===window.BUILD)return;const u=new URL(location.href);if(u.searchParams.get("v")===j.build)return;
@@ -1343,6 +1343,46 @@ quiz:[{q:"A number of students ___ absent today.",o:["is","are","was","has been"
 const p=DATA.roadmap.find(x=>x.id==="p3")||DATA.roadmap[2];
 let i=p.tasks.findIndex(t=>t[1]==="write");if(i<0)i=p.tasks.length;
 p.tasks.splice(i,0,["Đọc chuỗi Thiên nhiên, bậc 5: Chim di cư tìm đường","read","rn5"],["Ngữ pháp: Từ chỉ lượng và hòa hợp chủ vị","grammar","g21"]);
+})();
+
+/* ---------- 24/12 sáng: bài đọc rp6, 5 từ nhi khoa, g22 ---------- */
+(function(){
+DATA.tracks.find(t=>t.id==="ped").ids.push("rp6");
+DATA.reads.push({id:"rp6",track:"ped",step:6,label:"B2+",lvl:"B2",type:"Nhi khoa",title:"Safe sleep for babies",
+text:["Sudden infant death syndrome, or SIDS, is the unexpected death of an apparently healthy baby, usually during sleep. Its cause is not fully understood, but research has identified several factors that increase the risk. Since campaigns began advising parents to place babies on their backs to sleep, the number of deaths has fallen sharply in many countries.","Doctors recommend that a baby sleep in the supine position, which means lying on the back, on a firm, flat mattress in a cot of their own. Soft pillows, thick blankets and toys should be kept out of the cot, because they can block the baby's breathing. The room should be comfortably cool, and nobody should smoke near the baby. Sharing a room with parents, but not the same bed, is considered safer during the first months.","Some parents worry about reflux, because babies with this condition may bring up milk and seem uncomfortable lying flat. However, unless a doctor has given specific advice, raising the head of the cot is not recommended, and the back position remains the safest. Parents who stay vigilant, who respond to their baby's cues and who soothe a crying baby before sleep can feel confident that they are doing what is best. Most babies thrive when these simple guidelines are followed."],
+gloss:[["SIDS","n","hội chứng đột tử ở trẻ nhũ nhi"],["supine position","n","tư thế nằm ngửa"],["firm","adj","chắc, cứng vừa phải"],["cot","n","cũi"],["reflux","n","trào ngược (dạ dày thực quản)"],["vigilant","adj","cảnh giác, chú ý theo dõi"],["soothe","v","dỗ dành, làm dịu"],["thrive","v","phát triển tốt, khỏe mạnh"]],
+gram:[["recommend that a baby sleep","Recommend that + động từ nguyên mẫu","Sau recommend, suggest, insist + that, dùng động từ nguyên mẫu không chia: recommend that he take the medicine."],["which means lying on the back","Mệnh đề quan hệ giải thích","Dấu phẩy + which means + V-ing/danh từ: giải thích nghĩa của cụm trước.","g5"],["unless a doctor has given","unless = if ... not","Unless + mệnh đề khẳng định: nếu không (trừ khi). Không dùng thêm not.","g3"],["Parents who stay vigilant","Mệnh đề quan hệ xác định","Who + V xác định rõ nhóm người đang nói tới, không có dấu phẩy.","g5"]],
+qs:[{q:"What has helped reduce SIDS in many countries?",o:["Placing babies on their backs to sleep","Using soft pillows","Heating the room","Sleeping in the parents' bed"],a:0,e:"'Since campaigns began advising parents to place babies on their backs'."},{q:"Which item should be kept out of the cot?",o:["Soft pillows and thick blankets","A firm mattress","The baby","A thin sheet"],a:0,e:"'Soft pillows, thick blankets and toys should be kept out'."},{q:"What does the text say about raising the head of the cot for reflux?",o:["It is not recommended unless a doctor advises it","It is always recommended","It is required","It is safest"],a:0,e:"'unless a doctor has given specific advice, raising the head... is not recommended'."},{q:"'Vigilant' parents are...",o:["alert and attentive","careless","tired","strict"],a:0,e:"vigilant = cảnh giác, chú ý."}]});
+DATA.vocab.push(
+["soothe","/suːð/","v","dỗ dành, làm dịu","A warm bath can soothe a fussy baby before bedtime.","ped","B2","Nhi khoa"],
+["supine","/suːˈpaɪn/","adj","nằm ngửa","The patient was examined in the supine position.","ped","C1","Khám bệnh"],
+["reflux","/ˈriːflʌks/","n","trào ngược","Many infants have mild reflux and outgrow it by their first birthday.","ped","B2","Nhi khoa"],
+["vigilant","/ˈvɪdʒɪlənt/","adj","cảnh giác, chú ý theo dõi","Nurses must remain vigilant for signs of infection.","awl","C1","Chăm sóc"],
+["thrive","/θraɪv/","v","phát triển tốt, khỏe mạnh","Babies thrive when they are fed regularly and held often.","ped","B2","Nhi khoa"]);
+Object.assign(DATA.more,{
+soothe:[["She soothed the crying baby by humming softly.","Nhi khoa"],["This cream will soothe the itching.","Dặn dò bệnh nhân"],["The doctor's calm voice soothed the anxious patient.","Giao tiếp"]],
+supine:[["Blood pressure may drop when a pregnant woman lies in the supine position.","Sản khoa"],["The scan is done with the patient supine.","Chẩn đoán hình ảnh"],["Babies should sleep supine, not on their stomach.","Nhi khoa"]],
+reflux:[["Babies with reflux often bring up milk after feeding.","Nhi khoa"],["Acid reflux can cause a burning feeling in the chest.","Tiêu hoá"],["Keep the baby upright for twenty minutes after a feed to reduce reflux.","Dặn dò bệnh nhân"]],
+vigilant:[["Parents should stay vigilant when a baby has a fever.","Nhi khoa"],["Staff need to be vigilant about hand hygiene.","Kiểm soát nhiễm khuẩn"],["The lifeguard remained vigilant all afternoon.","Đời sống"]],
+thrive:[["Premature babies can thrive with the right support.","Nhi khoa"],["The child failed to thrive during her first year.","Y văn"],["Bacteria thrive in warm, moist places.","Vi sinh"]]});
+DATA.fam=DATA.fam||{};Object.assign(DATA.fam,{
+soothe:["","soothe=dỗ dành, làm dịu","soothing=êm dịu, làm dịu","soothingly=một cách êm dịu"],
+supine:["","","supine=nằm ngửa"],
+reflux:["reflux=sự trào ngược"],
+vigilant:["vigilance=sự cảnh giác","","vigilant=cảnh giác","vigilantly=một cách cảnh giác"],
+thrive:["","thrive=phát triển tốt","thriving=đang phát triển mạnh"]});
+for(const k of ["soothe","supine","reflux","vigilant","thrive"])while(DATA.fam[k].length<5)DATA.fam[k].push("");
+DATA.fam.supine[4]="Tính từ dùng trong y khoa; trái nghĩa là prone (nằm sấp). Không có danh từ, động từ hay trạng từ cùng gốc thông dụng.";
+DATA.fam.thrive[4]="Danh từ thường dùng là growth hoặc prosperity (từ khác gốc).";
+DATA.grammar.push({id:"g22",lvl:"B2",title:"Giới từ đi kèm danh từ, tính từ, động từ",sum:"Chọn sai giới từ là lỗi rất hay mất điểm trong IELTS Writing và TOEIC. Học theo cụm: an increase in, allergic to, depend on.",formula:"danh từ + giới từ | tính từ + giới từ | động từ + giới từ",
+points:[
+{h:"Danh từ + giới từ",t:"an increase / decrease / rise / fall IN; a cause OF; a lack OF; an effect ON; a solution TO; a reason FOR; a risk OF.",ex:[["There was a sharp rise in the number of cases.","IELTS Writing"],["Lack of sleep has a serious effect on health.","Sức khỏe"]]},
+{h:"Tính từ + giới từ",t:"allergic TO; responsible FOR; aware OF; familiar WITH; interested IN; capable OF; sensitive TO; afraid OF.",ex:[["She is allergic to penicillin.","Bệnh viện"],["Nurses are responsible for monitoring vital signs.","Điều dưỡng"]]},
+{h:"Động từ + giới từ",t:"depend ON; result IN / FROM; suffer FROM; consist OF; benefit FROM; recover FROM; contribute TO.",ex:[["The dose depends on the child's weight.","Nhi khoa"],["He is recovering from pneumonia.","Bệnh viện"]]}],
+quiz:[{q:"She is allergic ___ penicillin.",o:["of","to","with","from"],a:1,e:"allergic to."},{q:"There was a rise ___ the number of patients.",o:["of","for","in","at"],a:2,e:"a rise in."},{q:"The team consists ___ five nurses.",o:["of","from","in","to"],a:0,e:"consist of."}]});
+const p=DATA.roadmap.find(x=>x.id==="p4")||DATA.roadmap[3];
+let i=p.tasks.findIndex(t=>t[1]==="write");if(i<0)i=p.tasks.length;
+p.tasks.splice(i,0,["Đọc chuỗi Nhi khoa, bậc 6: Giấc ngủ an toàn cho bé","read","rp6"],["Ngữ pháp: Giới từ đi kèm","grammar","g22"]);
 })();
 
 </script>
