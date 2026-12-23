@@ -358,7 +358,7 @@ async function call(input){
 const sample=async(input,o)=>call(input);
 sample.json=async(input)=>{const r=await call(input),t=r.text,a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw new Error("Phản hồi không đúng định dạng, thử lại.");try{return JSON.parse(t.slice(a,b+1));}catch(e){throw new Error("Phản hồi không đúng định dạng, thử lại.");}};
 sample.limits=async()=>({});
-window.STANDALONE=true;window.BUILD="20261222225609";
+window.STANDALONE=true;window.BUILD="20261223082008";
 function checkUpdate(){if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
     if(!j.build||j.build===window.BUILD)return;const u=new URL(location.href);if(u.searchParams.get("v")===j.build)return;
@@ -1199,7 +1199,7 @@ DATA.tracks.find(t=>t.id==="med").ids.push("rm5");
 DATA.reads.push({id:"rm5",track:"med",step:5,label:"B2+",lvl:"B2",type:"Y khoa",title:"How to read a blood test report",
 text:["A blood test report usually lists each measurement next to a reference range, which shows the values found in most healthy people. A result outside this range is described as abnormal, but this word can be misleading. Many people have a value slightly above or below the range and are perfectly well, because the range is based on a large group, not on one individual.","Doctors therefore look at the pattern, not at a single number. A low haemoglobin level, for example, suggests anaemia, and a common cause is iron deficiency. An elevated level of C-reactive protein, a marker of inflammation, may be seen during an infection. If a result is borderline, the test is often repeated, since levels can fluctuate with fasting, hydration and even the time of day.","It is important to remember that the report is only one piece of the puzzle. Results are interpreted together with symptoms, examination findings and the patient's history. A patient who is worried about a result should be encouraged to discuss it with the doctor who ordered the test, rather than searching for answers alone online."],
 gloss:[["reference range","n","khoảng tham chiếu (giá trị bình thường)"],["abnormal","adj","bất thường"],["haemoglobin","n","huyết sắc tố (hemoglobin)"],["anaemia","n","thiếu máu"],["deficiency","n","sự thiếu hụt"],["elevated","adj","tăng cao"],["marker","n","chất chỉ điểm"],["borderline","adj","ở ngưỡng, sát giới hạn"],["fluctuate","v","dao động"]],
-gram:[["is described as abnormal","Câu bị động không nêu người làm","Is/are + V3 khi người thực hiện không quan trọng hoặc không rõ: văn báo cáo, y văn rất hay dùng.","g19"],["are interpreted together with","Bị động trong y văn","Results are interpreted... : tập trung vào kết quả, không vào người diễn giải.","g19"],["should be encouraged to discuss","Bị động với modal","modal + be + V3: should be encouraged, must be repeated.","g19"],["rather than searching","rather than + V-ing","Dùng để so sánh hai hành động: thay vì làm X thì làm Y.","g13"]],
+gram:[["is described as abnormal","Câu bị động không nêu người làm","Is/are + V3 khi người thực hiện không quan trọng hoặc không rõ: văn báo cáo, y văn rất hay dùng.","g4"],["are interpreted together with","Bị động trong y văn","Results are interpreted... : tập trung vào kết quả, không vào người diễn giải.","g4"],["should be encouraged to discuss","Bị động với modal","modal + be + V3: should be encouraged, must be repeated.","g19"],["rather than searching","rather than + V-ing","Dùng để so sánh hai hành động: thay vì làm X thì làm Y.","g13"]],
 qs:[{q:"Why can the word 'abnormal' be misleading?",o:["Healthy people can be slightly outside the range","The range is always wrong","Tests are never accurate","Doctors ignore it"],a:0,e:"Khoảng tham chiếu dựa trên nhóm lớn, không phải một cá nhân."},{q:"What is a common cause of low haemoglobin mentioned in the text?",o:["Iron deficiency","Fasting","Infection","Dehydration"],a:0,e:"'a common cause is iron deficiency'."},{q:"Why might a borderline test be repeated?",o:["Levels can fluctuate","The lab lost it","It is cheaper","Patients ask for it"],a:0,e:"'levels can fluctuate with fasting, hydration and the time of day'."},{q:"What should a worried patient do?",o:["Discuss it with the doctor","Search online alone","Ignore the result","Repeat the test at home"],a:0,e:"'discuss it with the doctor who ordered the test'."}]});
 DATA.vocab.push(
 ["deficiency","/dɪˈfɪʃnsi/","n","sự thiếu hụt","Vitamin D deficiency is common in people who rarely go outdoors.","awl","B2","Dinh dưỡng"],
@@ -1221,15 +1221,14 @@ borderline:["","","borderline=ở ngưỡng, sát giới hạn"],
 fluctuate:["fluctuation=sự dao động","fluctuate=dao động","fluctuating=dao động, thất thường"]});
 for(const k of ["deficiency","elevated","marker","borderline","fluctuate"])while(DATA.fam[k].length<5)DATA.fam[k].push("");
 DATA.fam.borderline[4]="Từ này chủ yếu dùng như tính từ, không có danh từ, động từ hay trạng từ cùng gốc thông dụng.";
-DATA.grammar.push({id:"g19",lvl:"B2",title:"Câu bị động trong báo cáo và y văn",sum:"Văn báo cáo, y văn và IELTS Writing Task 1 dùng bị động để nhấn vào kết quả và hành động, không nhấn vào người làm.",formula:"be + V3 | modal + be + V3 | It is recommended that ...",
+DATA.grammar.push({id:"g19",lvl:"B2",title:"Bị động nâng cao: modal và cấu trúc khách quan",sum:"Bổ sung cho bài bị động cơ bản (g4): bị động với modal và các cấu trúc khách quan (It is thought that...) thường gặp trong y văn và IELTS Writing.",formula:"be + V3 | modal + be + V3 | It is recommended that ...",
 points:[
-{h:"Bị động không nêu người làm",t:"Khi người thực hiện không quan trọng hoặc đã rõ, dùng is/are/was/were + V3.",ex:[["Blood samples were taken from 200 patients.","Nghiên cứu"],["The wound is cleaned and covered with a sterile dressing.","Điều dưỡng"]]},
 {h:"Bị động với modal",t:"modal + be + V3 cho lời khuyên, nghĩa vụ, khả năng.",ex:[["The medicine should be stored in a cool place.","Dặn dò bệnh nhân"],["The test must be repeated if the result is borderline.","Xét nghiệm"]]},
 {h:"Cấu trúc khách quan",t:"It is recommended / believed / known that + mệnh đề; X is thought to + V. Giọng văn trang trọng, trung lập.",ex:[["It is recommended that adults have their blood pressure checked every year.","Y tế công cộng"],["The condition is thought to be caused by a virus.","Y văn"]]}],
-quiz:[{q:"Blood samples ___ from all participants.",o:["took","were taken","were take","are taking"],a:1,e:"Bị động quá khứ: were + V3."},{q:"The tablets should ___ with water.",o:["take","be taking","be taken","been taken"],a:2,e:"modal + be + V3."},{q:"Which is more suitable in a formal report?",o:["We think the disease comes from a virus.","The disease is thought to be caused by a virus.","The virus is what we think.","People think virus disease."],a:1,e:"Bị động khách quan, trang trọng."}]});
+quiz:[{q:"The wound must ___ every day.",o:["clean","be cleaned","be cleaning","cleaned"],a:1,e:"modal + be + V3."},{q:"The tablets should ___ with water.",o:["take","be taking","be taken","been taken"],a:2,e:"modal + be + V3."},{q:"Which is more suitable in a formal report?",o:["We think the disease comes from a virus.","The disease is thought to be caused by a virus.","The virus is what we think.","People think virus disease."],a:1,e:"Bị động khách quan, trang trọng."}]});
 const p=DATA.roadmap.find(x=>x.id==="p3")||DATA.roadmap[2];
 let i=p.tasks.findIndex(t=>t[1]==="write");if(i<0)i=p.tasks.length;
-p.tasks.splice(i,0,["Đọc chuỗi Y khoa, bậc 5: Cách đọc phiếu xét nghiệm máu","read","rm5"],["Ngữ pháp: Câu bị động trong báo cáo","grammar","g19"]);
+p.tasks.splice(i,0,["Đọc chuỗi Y khoa, bậc 5: Cách đọc phiếu xét nghiệm máu","read","rm5"],["Ngữ pháp: Bị động nâng cao","grammar","g19"]);
 })();
 
 /* ---------- 23/12 sáng: bài đọc rp5, 5 từ, g20 ---------- */
@@ -1269,6 +1268,10 @@ const p=DATA.roadmap.find(x=>x.id==="p4")||DATA.roadmap[3];
 let i=p.tasks.findIndex(t=>t[1]==="write");if(i<0)i=p.tasks.length;
 p.tasks.splice(i,0,["Đọc chuỗi Nhi khoa, bậc 5: Biểu đồ tăng trưởng","read","rp5"],["Ngữ pháp: Đảo ngữ","grammar","g20"]);
 })();
+
+/* Bổ sung vào lộ trình các bài ngữ pháp cũ chưa có (rà chất lượng 23/12) */
+(function(){const add={p1:[["g6","Ngữ pháp: Động từ khuyết thiếu"]],p2:[["g7","Ngữ pháp: Câu gián tiếp"],["g8","Ngữ pháp: V-ing và to V"],["g11","Ngữ pháp: Từ nối và nhượng bộ"]]};
+for(const p of DATA.roadmap){for(const [id,t] of (add[p.id]||[])){if(p.tasks.some(x=>x[2]===id))continue;let i=p.tasks.findIndex(x=>x[1]==="write");if(i<0)i=p.tasks.length;p.tasks.splice(i,0,[t,"grammar",id]);}}})();
 
 </script>
 <script>
@@ -1590,6 +1593,9 @@ function recs(){const out=[],due=dueCards().length,cp=currentPhase();
   const wrong={};S.quiz.slice(-6).forEach(x=>(x.wrong||[]).forEach(t=>wrong[t]=(wrong[t]||0)+1));const wk=Object.entries(wrong).sort((a,b)=>b[1]-a[1])[0];
   const TN={grammar:"ngữ pháp",vocab:"từ vựng",med:"từ vựng y khoa",ielts:"dạng IELTS, TOEIC"};
   if(wk&&wk[1]>=2)out.push({t:"Luyện lại "+(TN[wk[0]]||wk[0]),w:`Bạn sai ${wk[1]} câu về phần này trong các bài gần đây.`,kind:"quiz"});
+  const rq=S.quiz.slice(-3);if(rq.length===3&&rq.every(x=>x.total&&x.score/x.total>=.85)&&S.level!=="C1"){const nl=LV[Math.min(LV.length-1,lvRank(S.level)+1)];out.push({t:"Thử nâng mục tiêu lên "+nl,w:"3 bài kiểm tra gần nhất bạn đạt từ 85%. Đổi ở Tổng quan, mục Trình độ mục tiêu.",kind:"progress"});}
+  const lp={};Object.entries(S.cards).forEach(([id,c])=>{const v=D.vocab.find(x=>vid(x)===id);if(!v||!c.lapses)return;const k=v[5];(lp[k]=lp[k]||[0,0]);lp[k][0]+=c.lapses;lp[k][1]++;});const wc=Object.entries(lp).filter(x=>x[1][0]>=4).sort((a,b)=>b[1][0]-a[1][0])[0];
+  if(wc)out.push({t:"Ôn lại nhóm từ hay quên: "+(CATN[wc[0]]||wc[0]),w:`Bạn đã quên ${wc[1][0]} lần ở ${wc[1][1]} thẻ thuộc nhóm này. Ôn tập trung sẽ nhớ chắc hơn.`,kind:"vocab"});
   if(!S.writes.length)out.push({t:"Viết bài đầu tiên",w:"Chưa có bài viết nào. Claude sẽ sửa lỗi và chỉ cách nâng band.",kind:"write",id:"w1"});
   if(!S.speaks.length)out.push({t:"Thử một câu shadowing",w:"Nói to là cách nhanh nhất để quen miệng với thuật ngữ y khoa.",kind:"shadow"});
   const wb=S.writes.slice(-3).map(x=>x.band).filter(Boolean);if(wb.length>=2&&wb[wb.length-1]<wb[0])out.push({t:"Viết lại một bài cũ",w:"Band viết gần đây đang giảm. Viết lại và so sánh với bản mẫu.",kind:"write"});
@@ -1673,8 +1679,9 @@ document.addEventListener("change",e=>{const el=e.target.closest("[data-act]");i
   if(el.dataset.act==="vf"){vf[el.dataset.k]=el.value;views.vocab();}
   if(el.dataset.act==="npd"){S.newPerDay=+el.value;save();views.vocab();}});
 const FAMN=[["Danh từ","n"],["Động từ","v"],["Tính từ","adj"],["Trạng từ","adv"]];
+const famParse=t=>{const o=[];t.split("; ").forEach(p=>{const k=p.indexOf("=");if(k<0){if(o.length)o[o.length-1][1]+="; "+p;}else o.push([p.slice(0,k),p.slice(k+1)]);});return o;};
 function famHtml(v){const f=D.fam&&D.fam[vid(v)];if(!f)return "";
-  const rows=FAMN.map((x,i)=>{const t=f[i];return `<div class="fam ${x[1]}"><b>${x[0]}</b><div>${t?t.split("; ").map(p=>{const k=p.indexOf("=");return k<0?esc(p):`<span class="ff">${esc(p.slice(0,k))}</span> <span class="fv">${esc(p.slice(k+1))}</span>`}).join(""):`<span class="fnone">Không có dạng này</span>`}</div></div>`}).join("");
+  const rows=FAMN.map((x,i)=>{const t=f[i];return `<div class="fam ${x[1]}"><b>${x[0]}</b><div>${t?famParse(t).map(([w,m])=>`<span class="ff">${esc(w)}</span> <span class="fv">${esc(m)}</span>`).join(""):`<span class="fnone">Không có dạng này</span>`}</div></div>`}).join("");
   return `<div class="card"><div class="eyebrow" style="margin-bottom:8px">Họ từ</div><div class="fams">${rows}</div>${f[4]?`<p class="muted small" style="margin-top:8px">${esc(f[4])}</p>`:""}</div>`;}
 const nextIv=(c,g)=>{const b=c?c.box:0;if(g===0)return "Học lại";if(g===1)return "1 ngày";const nb=Math.min(6,b+(g===3?2:1));return INTV[nb]+" ngày";};
 function card(){const box=$("#fc");if(!box)return;
