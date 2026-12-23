@@ -358,7 +358,7 @@ async function call(input){
 const sample=async(input,o)=>call(input);
 sample.json=async(input)=>{const r=await call(input),t=r.text,a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw new Error("Phản hồi không đúng định dạng, thử lại.");try{return JSON.parse(t.slice(a,b+1));}catch(e){throw new Error("Phản hồi không đúng định dạng, thử lại.");}};
 sample.limits=async()=>({});
-window.STANDALONE=true;window.BUILD="20261223082008";
+window.STANDALONE=true;window.BUILD="20261223112308";
 function checkUpdate(){if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
     if(!j.build||j.build===window.BUILD)return;const u=new URL(location.href);if(u.searchParams.get("v")===j.build)return;
@@ -1258,20 +1258,60 @@ deviate:["deviation=sự lệch; deviant=người hoặc điều lệch chuẩn"
 consistent:["consistency=tính nhất quán; độ đặc","consist=gồm có (consist of)","consistent=nhất quán; inconsistent=không nhất quán","consistently=một cách nhất quán"],
 parameter:["parameter=thông số","","parametric=thuộc thông số (thuật ngữ thống kê)","","Từ dùng chủ yếu như danh từ."]});
 for(const k of ["percentile","trajectory","deviate","consistent","parameter"])while(DATA.fam[k].length<5)DATA.fam[k].push("");
-DATA.grammar.push({id:"g20",lvl:"C1",title:"Đảo ngữ để nhấn mạnh và thay 'if'",sum:"Đảo ngữ làm câu trang trọng, nhấn mạnh hơn trong IELTS Writing và y văn: đảo trợ động từ lên trước chủ ngữ.",formula:"Had + S + V3 | Should + S + V | Not only + trợ động từ + S + V | Rarely / Seldom + trợ động từ + S + V",
+DATA.grammar.push({id:"g20",lvl:"C1",title:"Đảo ngữ thay 'if' (Had, Should, Were to)",sum:"Bổ sung cho g3 (câu điều kiện) và g10 (đảo ngữ nhấn mạnh): bỏ 'if' và đảo trợ động từ lên đầu mệnh đề điều kiện để câu trang trọng hơn.",formula:"Had + S + V3 | Should + S + V | Were + S + to V / Were + S + adj",
 points:[
-{h:"Đảo ngữ thay if",t:"Had S V3 = If S had V3. Should S V = If S should V. Were S to V = If S were to V.",ex:[["Had the diagnosis been made earlier, the patient would have survived.","Y văn"],["Should symptoms persist, consult your doctor.","Dặn dò bệnh nhân"]]},
-{h:"Not only ... but also",t:"Đầu câu với Not only thì đảo trợ động từ: Not only does the drug reduce pain, but it also lowers fever.",ex:[["Not only does exercise improve fitness, but it also lifts mood.","IELTS Writing"],["Not only was the trial large, but it was also well designed.","Nghiên cứu"]]},
-{h:"Từ phủ định ở đầu câu",t:"Rarely, seldom, never, hardly, only when + trợ động từ + S + V.",ex:[["Rarely do children develop this condition before the age of five.","Nhi khoa"],["Only when the fever settled was the child allowed home.","Bệnh viện"]]}],
-quiz:[{q:"___ the symptoms persist, return to the clinic.",o:["Should","Would","Did","Had"],a:0,e:"Should S V = If S should V."},{q:"Not only ___ the vaccine safe, but it is also effective.",o:["is","it is","does","was it"],a:0,e:"Not only + is + S: đảo to be."},{q:"Rarely ___ such a severe reaction.",o:["we see","do we see","we do see","see we"],a:1,e:"Rarely + do + S + V."}]});
+{h:"Had + S + V3 (điều kiện loại 3)",t:"Had S V3, S would have V3 = If S had V3, S would have V3. Nói về điều không xảy ra trong quá khứ.",ex:[["Had the diagnosis been made earlier, the patient would have survived.","Y văn"],["Had the doctors looked only at one measurement, many children would have been investigated unnecessarily.","Nhi khoa"]]},
+{h:"Should + S + V (khả năng nhỏ ở tương lai)",t:"Should S V, câu mệnh lệnh hoặc will = If S should V. Rất phổ biến trong dặn dò và văn bản hướng dẫn.",ex:[["Should symptoms persist, consult your doctor.","Dặn dò bệnh nhân"],["Should you need further information, please contact the clinic.","TOEIC"]]},
+{h:"Were + S + to V (giả định không có thật)",t:"Were S to V, S would V = If S were to V, S would V. Cũng dùng: Were I you, ... (nếu tôi là bạn).",ex:[["Were the drug to be approved, thousands of patients would benefit.","Y tế công cộng"],["Were it not for vaccines, many more children would die.","IELTS Writing"]]}],
+quiz:[{q:"___ the symptoms persist, return to the clinic.",o:["Should","Would","Did","Were"],a:0,e:"Should S V = If S should V."},{q:"___ the disease been detected earlier, treatment would have been simpler.",o:["Had","Has","Would","Did"],a:0,e:"Had S V3 = If S had V3."},{q:"Which sentence means 'If the trial were to fail, funding would stop'?",o:["Were the trial to fail, funding would stop.","Was the trial fail, funding would stop.","Had the trial fail, funding would stop.","Should the trial failed, funding would stop."],a:0,e:"Were S to V."}]});
 const p=DATA.roadmap.find(x=>x.id==="p4")||DATA.roadmap[3];
 let i=p.tasks.findIndex(t=>t[1]==="write");if(i<0)i=p.tasks.length;
-p.tasks.splice(i,0,["Đọc chuỗi Nhi khoa, bậc 5: Biểu đồ tăng trưởng","read","rp5"],["Ngữ pháp: Đảo ngữ","grammar","g20"]);
+p.tasks.splice(i,0,["Đọc chuỗi Nhi khoa, bậc 5: Biểu đồ tăng trưởng","read","rp5"],["Ngữ pháp: Đảo ngữ thay if","grammar","g20"]);
 })();
 
 /* Bổ sung vào lộ trình các bài ngữ pháp cũ chưa có (rà chất lượng 23/12) */
 (function(){const add={p1:[["g6","Ngữ pháp: Động từ khuyết thiếu"]],p2:[["g7","Ngữ pháp: Câu gián tiếp"],["g8","Ngữ pháp: V-ing và to V"],["g11","Ngữ pháp: Từ nối và nhượng bộ"]]};
 for(const p of DATA.roadmap){for(const [id,t] of (add[p.id]||[])){if(p.tasks.some(x=>x[2]===id))continue;let i=p.tasks.findIndex(x=>x[1]==="write");if(i<0)i=p.tasks.length;p.tasks.splice(i,0,[t,"grammar",id]);}}})();
+
+/* ---------- 23/12 chiều: bài đọc rn5, 5 từ thiên nhiên, g21 ---------- */
+(function(){
+DATA.tracks.find(t=>t.id==="nat").ids.push("rn5");
+DATA.reads.push({id:"rn5",track:"nat",step:5,label:"B2+",lvl:"B2",type:"Thiên nhiên",title:"How migrating birds find their way",
+text:["Every autumn, millions of birds leave their breeding grounds and fly thousands of kilometres to warmer regions. Some species, such as the Arctic tern, travel from one end of the planet to the other. How do they navigate without a map? Scientists have found that birds use not one but several cues, and that they combine them like a careful traveller who checks both a compass and a landmark.","During the day, many birds use the position of the sun; at night, some read the pattern of the stars. They also appear to sense the Earth's magnetic field, which acts like an invisible compass. Researchers believe that light-sensitive proteins in the bird's eye may be involved, although the exact mechanism is still being studied. Familiar landmarks such as coastlines and rivers help the birds to correct their course near the end of the journey.","Young birds that migrate for the first time often travel alone, without any parents to follow. They rely on an inherited instinct that tells them roughly which direction to fly and for how long. A number of studies have shown that this inner programme is passed on from generation to generation. Were birds to lose this instinct, their journeys would be unlikely to succeed."],
+gloss:[["breeding grounds","n","nơi sinh sản"],["navigate","v","định hướng, tìm đường"],["cues","n","tín hiệu, manh mối"],["landmark","n","vật mốc"],["magnetic field","n","từ trường"],["mechanism","n","cơ chế"],["instinct","n","bản năng"],["inherited","adj","di truyền, được thừa hưởng"]],
+gram:[["not one but several cues","not one but several","Cấu trúc nhấn mạnh số lượng: not X but Y (không phải một mà là nhiều).","g11"],["which acts like an invisible compass","Mệnh đề quan hệ không xác định","Dấu phẩy + which bổ sung thông tin cho cả cụm trước.","g5"],["Researchers believe that","Báo cáo thận trọng","Researchers believe that + mệnh đề, kết hợp may/might để nói thận trọng.","g15"],["Were birds to lose this instinct","Đảo ngữ thay if","Were S to V = If S were to V: giả định không có thật.","g20"],["A number of studies have shown","A number of + số nhiều","A number of + danh từ số nhiều + động từ số nhiều (khác với The number of + động từ số ít).","g21"]],
+qs:[{q:"Which cues do migrating birds use?",o:["Several, including sun, stars and magnetic field","Only the sun","Only landmarks","Only other birds"],a:0,e:"'not one but several cues'."},{q:"What is still being studied?",o:["The exact mechanism of the magnetic sense","Whether birds migrate","The Arctic tern's size","Where rivers are"],a:0,e:"'the exact mechanism is still being studied'."},{q:"How do young birds migrating alone know where to go?",o:["An inherited instinct","A map","Their parents","Radio signals"],a:0,e:"'They rely on an inherited instinct'."},{q:"The writer's attitude to the magnetic sense is...",o:["cautious","certain","dismissive","humorous"],a:0,e:"'may be involved', 'researchers believe'."}]});
+DATA.vocab.push(
+["navigate","/ˈnævɪɡeɪt/","v","định hướng, tìm đường","Birds navigate using the sun, the stars and landmarks.","nat","B2","Thiên nhiên"],
+["instinct","/ˈɪnstɪŋkt/","n","bản năng","A newborn's sucking reflex is an instinct, not a learned skill.","nat","B2","Thiên nhiên"],
+["magnetic","/mæɡˈnetɪk/","adj","thuộc từ, có từ tính","Some animals can sense the Earth's magnetic field.","nat","B2","Thiên nhiên"],
+["landmark","/ˈlændmɑːrk/","n","vật mốc; cột mốc quan trọng","The hospital tower is a landmark visible from the whole city.","nat","B2","Thiên nhiên"],
+["inherit","/ɪnˈherɪt/","v","thừa hưởng, di truyền","Some children inherit a risk of asthma from their parents.","nat","B2","Di truyền"]);
+Object.assign(DATA.more,{
+navigate:[["Patients often need help to navigate the health system.","Y tế"],["Whales navigate across whole oceans.","Thiên nhiên"],["Use the map to navigate to the clinic.","TOEIC"]],
+instinct:[["Mothers often follow their instinct when a baby seems unwell.","Nhi khoa"],["Migration is guided by instinct, not by learning.","Thiên nhiên"],["My instinct told me the test result was wrong.","Đời sống"]],
+magnetic:[["A magnetic resonance imaging (MRI) scan uses a strong magnetic field.","Chẩn đoán hình ảnh"],["Sea turtles may use magnetic cues to return to their beach.","Thiên nhiên"],["Remove all magnetic cards before the scan.","Dặn dò bệnh nhân"]],
+landmark:[["The old observatory is a famous landmark on the hill.","Thiên nhiên"],["Birds use rivers and coastlines as landmarks.","Thiên nhiên"],["The trial was a landmark study in heart disease.","Y văn"]],
+inherit:[["She inherited the gene from her mother.","Di truyền"],["Eye colour is inherited from both parents.","Sinh học"],["The new manager inherited several problems.","TOEIC"]]});
+DATA.fam=DATA.fam||{};Object.assign(DATA.fam,{
+navigate:["navigation=sự định hướng; navigator=người dẫn đường","navigate=định hướng, tìm đường","navigable=có thể đi lại được (sông, biển)"," "],
+instinct:["instinct=bản năng","","instinctive=theo bản năng","instinctively=theo bản năng"],
+magnetic:["magnet=nam châm; magnetism=từ tính","magnetize=làm nhiễm từ","magnetic=thuộc từ, có từ tính","magnetically=bằng từ tính"],
+landmark:["landmark=vật mốc; cột mốc","","landmark=mang tính cột mốc (a landmark decision)"],
+inherit:["inheritance=sự thừa kế; di truyền; inheritor=người thừa kế","inherit=thừa hưởng, di truyền","inherited=được thừa hưởng; hereditary=mang tính di truyền"]});
+DATA.fam.navigate[3]="";
+for(const k of ["navigate","instinct","magnetic","landmark","inherit"])while(DATA.fam[k].length<5)DATA.fam[k].push("");
+DATA.fam.landmark[4]="Chủ yếu là danh từ; không có động từ hay trạng từ cùng gốc.";
+DATA.grammar.push({id:"g21",lvl:"B2",title:"Từ chỉ lượng và hòa hợp chủ ngữ - động từ",sum:"Sai lầm hay gặp trong IELTS: chia động từ sai với a number of, the number of, the majority of, each, every, none of. Bài này giúp bạn chọn đúng số ít hay số nhiều.",formula:"A number of + N số nhiều + V số nhiều | The number of + N + V số ít | Each / Every + N số ít + V số ít",
+points:[
+{h:"A number of và The number of",t:"A number of = nhiều, đi với động từ số nhiều. The number of = con số, đi với động từ số ít.",ex:[["A number of patients have recovered.","Bệnh viện"],["The number of cases is rising.","Y tế công cộng"]]},
+{h:"Từ chỉ phần: majority, proportion, half, most",t:"The majority / half / most of + N: động từ chia theo danh từ đứng sau of.",ex:[["The majority of the children were vaccinated.","IELTS Writing"],["Half of the water is wasted.","Nghiên cứu"]]},
+{h:"Each, every, none, either",t:"Each / every + N số ít + V số ít. None of + N số nhiều có thể dùng V số ít (trang trọng) hoặc số nhiều (thông dụng).",ex:[["Each patient has a separate record.","Bệnh viện"],["Every nurse on the ward was trained in first aid.","Điều dưỡng"]]}],
+quiz:[{q:"A number of students ___ absent today.",o:["is","are","was","has been"],a:1,e:"A number of + số nhiều."},{q:"The number of new cases ___ falling.",o:["are","is","were","have been"],a:1,e:"The number of + số ít."},{q:"Each of the samples ___ labelled.",o:["were","are","was","have been"],a:2,e:"Each + số ít."}]});
+const p=DATA.roadmap.find(x=>x.id==="p3")||DATA.roadmap[2];
+let i=p.tasks.findIndex(t=>t[1]==="write");if(i<0)i=p.tasks.length;
+p.tasks.splice(i,0,["Đọc chuỗi Thiên nhiên, bậc 5: Chim di cư tìm đường","read","rn5"],["Ngữ pháp: Từ chỉ lượng và hòa hợp chủ vị","grammar","g21"]);
+})();
 
 </script>
 <script>
