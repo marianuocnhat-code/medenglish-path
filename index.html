@@ -2,7 +2,15 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MedEnglish">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09131f" media="(prefers-color-scheme: dark)">
 <title>MedEnglish Path</title>
 <meta name="claude:search" content="Ứng dụng học tiếng Anh giao diện tiếng Việt cho người làm y tế: lộ trình 12 tuần từ B1 đến C1, flashcard từ vựng y khoa lặp lại ngắt quãng, bài đọc, luyện viết và nói có nhận xét của Claude, bài kiểm tra kiểu IELTS và TOEIC, theo dõi tiến độ. Bố cục có thanh bên màu xanh navy, bảng nhiệm vụ trong ngày như y lệnh, đường nhịp tim làm họa tiết.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -323,6 +331,22 @@ body[data-sec="home"] .pagehead h1{color:var(--text)}
 .fam>div>span{display:inline}
 @media(max-width:560px){.fam{grid-template-columns:1fr;gap:2px}}
 
+/* iPhone / PWA */
+html{-webkit-text-size-adjust:100%}
+button,a,.fcard,.item{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (max-width:820px){
+  select,input[type=text],input[type=password],textarea{font-size:16px}
+  .mtop{padding-top:calc(12px + env(safe-area-inset-top));padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}
+  main{padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right));padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .glpanel{bottom:calc(82px + env(safe-area-inset-bottom))}
+  body.kb .tabbar{display:none}
+  body.kb main{padding-bottom:24px}
+}
+.installhint{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;background:var(--ink);color:#fff;border-radius:14px;padding:8px 12px;display:flex;gap:10px;align-items:center;font-size:13px;box-shadow:var(--shadow)}
+.installhint button{flex:none}
+:root[data-theme="dark"] .installhint{background:var(--card);color:var(--text);border:1px solid var(--line)}
+@media (min-width:821px){.installhint{display:none}}
+
 </style>
 </head>
 <body>
@@ -358,7 +382,7 @@ async function call(input){
 const sample=async(input,o)=>call(input);
 sample.json=async(input)=>{const r=await call(input),t=r.text,a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw new Error("Phản hồi không đúng định dạng, thử lại.");try{return JSON.parse(t.slice(a,b+1));}catch(e){throw new Error("Phản hồi không đúng định dạng, thử lại.");}};
 sample.limits=async()=>({});
-window.STANDALONE=true;window.BUILD="20261223112308";
+window.STANDALONE=true;window.BUILD="20261223153148";
 function checkUpdate(){if(!/^https?:/.test(location.protocol))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
     if(!j.build||j.build===window.BUILD)return;const u=new URL(location.href);if(u.searchParams.get("v")===j.build)return;
@@ -372,6 +396,14 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-sa]");if(!
   if(b.dataset.sa==="clear"){try{localStorage.removeItem(KEY);}catch(x){}m.textContent="Đã xoá khóa.";}});
 })();
 
+
+/* PWA: đăng ký service worker, gợi ý cài lên màn hình chính iPhone */
+if("serviceWorker" in navigator&&/^https:/.test(location.protocol)||location.hostname==="localhost")window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+(function(){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const standalone=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+  let dis=false;try{dis=localStorage.getItem("medenglish.installhint")==="1";}catch(e){}
+  if(!ios||standalone||dis)return;
+  window.addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.className="installhint";d.innerHTML='<div><b>Cài lên iPhone:</b> bấm Chia sẻ rồi chọn "Thêm vào MH chính".</div><button class="sm" aria-label="Đóng">Đóng</button>';document.body.appendChild(d);d.querySelector("button").onclick=()=>{try{localStorage.setItem("medenglish.installhint","1");}catch(e){}d.remove();};});})();
 
 </script>
 <script>
@@ -1974,11 +2006,13 @@ views.progress=function(){
   <div class="card" style="margin-top:18px"><h3 style="margin-bottom:22px">XP 14 ngày gần nhất</h3><div class="chart">${days.map(([d,x],i)=>`<div class="${i===13?"today":""}" style="height:${Math.max(2,x/mx*100)}%" title="${esc(d)}: ${x} XP">${x?`<em>${x}</em>`:""}</div>`).join("")}</div><div class="axis">${days.map(([d])=>`<span>${d.slice(8)}</span>`).join("")}</div></div>
   <div class="cols" style="margin-top:18px"><div class="card"><h3 style="margin-bottom:6px">Kỹ năng</h3>
    ${skill("Từ vựng",mast/D.vocab.length*100,`${sum("cards")} lượt ôn`,100)}${skill("Đọc",rAvg?rAvg/4*100:0,`${sum("read")} bài`,100)}${skill("Viết",wAvg,wAvg?`band ${wAvg.toFixed(1)} · ${sum("write")} bài`:`${sum("write")} bài`,9)}${skill("Nói",sAvg,sAvg?`band ${sAvg.toFixed(1)} · ${sum("speak")} bài`:`${sum("speak")} bài`,9)}${skill("Kiểm tra",qAvg||0,qAvg!==null?qAvg+"%":"chưa có",100)}</div>
-  <div class="card"><h3>Sao lưu dữ liệu</h3><p class="muted small" style="margin:4px 0 12px">Dữ liệu tự lưu trong trình duyệt${cap.db?" và trên tài khoản của bạn":""}. Có thể sao lưu thủ công.</p><div class="row"><button class="sm" data-act="exp">Sao chép bản sao lưu</button><button class="sm" data-act="imp">Khôi phục</button><button class="sm" data-act="reset">Xoá tất cả</button></div><textarea id="bk" style="min-height:80px;margin-top:10px;display:none" placeholder="Dán nội dung sao lưu rồi bấm Khôi phục lần nữa"></textarea><div id="bkm" class="muted small" style="margin-top:6px"></div></div></div>${window.settingsCard?window.settingsCard():""}`;};
+  <div class="card"><h3>Sao lưu dữ liệu</h3><p class="muted small" style="margin:4px 0 12px">Dữ liệu tự lưu trong trình duyệt${cap.db?" và trên tài khoản của bạn":""}. Có thể sao lưu thủ công.</p><div class="row"><button class="sm" data-act="exp">Sao chép bản sao lưu</button>${navigator.share?'<button class="sm" data-act="share">Gửi sang thiết bị khác</button>':""}<button class="sm" data-act="imp">Khôi phục</button><button class="sm" data-act="reset">Xoá tất cả</button></div><textarea id="bk" style="min-height:80px;margin-top:10px;display:none" placeholder="Dán nội dung sao lưu rồi bấm Khôi phục lần nữa"></textarea><div id="bkm" class="muted small" style="margin-top:6px"></div></div></div>${window.settingsCard?window.settingsCard():""}`;};
+acts.share=async()=>{try{await navigator.share({title:"Tiến độ MedEnglish",text:JSON.stringify(S)});}catch(e){}};
 acts.exp=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$("#bkm").textContent="Đã sao chép bản sao lưu vào clipboard.";}catch(e){const b=$("#bk");b.style.display="block";b.value=JSON.stringify(S);b.select();$("#bkm").textContent="Hãy tự sao chép nội dung ở ô trên.";}};
-acts.imp=()=>{const b=$("#bk");if(b.style.display==="none"){b.style.display="block";b.value="";return;}try{const o=JSON.parse(b.value);if(typeof o!=="object"||!o.days)throw 0;S=Object.assign(blank(),o);save();views.progress();}catch(e){$("#bkm").textContent="Nội dung không hợp lệ.";}};
+acts.imp=()=>{const b=$("#bk");if(b.style.display==="none"){b.style.display="block";b.value="";return;}try{const o=JSON.parse(b.value);if(typeof o!=="object"||!o.days)throw 0;try{localStorage.setItem("medenglish.prev",JSON.stringify(S));}catch(e){}S=Object.assign(blank(),o);save();views.progress();}catch(e){$("#bkm").textContent="Nội dung không hợp lệ.";}};
 acts.reset=el=>{if(el.dataset.s!=="1"){el.dataset.s="1";el.textContent="Bấm lần nữa để xác nhận";return;}S=blank();save();views.progress();};
 
+document.addEventListener("focusin",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))document.body.classList.add("kb");});document.addEventListener("focusout",()=>setTimeout(()=>{if(!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||""))document.body.classList.remove("kb");},50));
 header();route();initCaps();
 })();
 
